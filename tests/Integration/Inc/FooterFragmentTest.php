@@ -266,7 +266,7 @@ final class FooterFragmentTest extends WP_UnitTestCase {
 		$this->assertDirectoryExists( libresign_theme_site_fragment_storage_base_dir( 'header' ) . '/fr' );
 	}
 
-	public function test_renders_and_enqueues_the_stored_fragments_in_place_of_the_template_parts() {
+	public function test_renders_the_stored_fragments_in_place_of_the_template_parts() {
 		$this->store(
 			array(
 				array( 'header', 'default', '<header>stored</header>' ),
@@ -276,20 +276,69 @@ final class FooterFragmentTest extends WP_UnitTestCase {
 			)
 		);
 
-		do_action( 'wp_enqueue_scripts' );
+		$this->assertSame( '<header>stored</header>', $this->render( 'header', '<header>theme</header>' ) );
+		$this->assertSame( '<footer>en-US</footer>', $this->render( 'footer', '<footer>theme</footer>' ) );
+		$this->assertSame( '<aside>theme</aside>', $this->render( 'sidebar', '<aside>theme</aside>' ) );
+	}
 
-		$this->assertSame( '<header>stored</header>', apply_filters( 'render_block_core/template-part', '<header>theme</header>', array( 'attrs' => array( 'slug' => 'header' ) ) ) );
-		$this->assertSame( '<footer>en-US</footer>', apply_filters( 'render_block_core/template-part', '<footer>theme</footer>', array( 'attrs' => array( 'slug' => 'footer' ) ) ) );
-		$this->assertSame( '<aside>theme</aside>', apply_filters( 'render_block_core/template-part', '<aside>theme</aside>', array( 'attrs' => array( 'slug' => 'sidebar' ) ) ) );
-		$this->assertSame( libresign_theme_site_fragment_storage_base_url( 'header' ) . '/default/header.css', wp_styles()->registered['libresign-site-header-fragment']->src );
-		$this->assertSame( libresign_theme_site_fragment_storage_base_url( 'footer' ) . '/en-US/footer.js', wp_scripts()->registered['libresign-site-footer-fragment']->src );
-		$this->assertSame( 'module', wp_scripts()->get_data( 'libresign-site-header-fragment', 'type' ) );
+	public function test_renders_the_navigation_markup_the_site_publishes() {
+		$markup = '<header class="libresign-site-header-fragment" data-libresign-header=""><button type="button" data-libresign-header-toggle="" aria-controls="main-navigation" aria-expanded="false">Menu</button><nav id="main-navigation" aria-label="Main" hidden><ul><li><a href="https://libresign.coop/pricing" target="_blank" rel="noopener">Pricing</a></li></ul></nav><img src="https://libresign.coop/logo.svg" alt="LibreSign" width="120" height="40"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><title>Icon</title><path d="M0 0h24v24H0z" fill="none"></path></svg></header>';
+		$this->store( array( array( 'header', 'default', $markup ) ) );
+
+		$this->assertSame( str_replace( 'viewBox', 'viewbox', $markup ), $this->render( 'header', '<header>theme</header>' ) );
 	}
 
 	/**
-	 * @dataProvider provide_pages_without_the_site_fragments
+	 * @dataProvider provide_markup_that_runs_code
 	 */
-	public function test_keeps_the_theme_header_and_footer_on_a_page_with_account_or_payment_data( $page ) {
+	public function test_drops_the_markup_that_runs_code_or_collects_data( $html, $expected ) {
+		$this->store( array( array( 'header', 'default', $html ) ) );
+
+		$this->assertSame( $expected, $this->render( 'header', '<header>theme</header>' ) );
+	}
+
+	public static function provide_markup_that_runs_code() {
+		yield 'a script'               => array( '<header>menu<script>alert(1)</script></header>', '<header>menu</header>' );
+		yield 'an event handler'       => array( '<header><img src="https://libresign.coop/a.png" onerror="alert(1)"></header>', '<header><img src="https://libresign.coop/a.png"></header>' );
+		yield 'a javascript link'      => array( '<header><a href="javascript:alert(1)">x</a></header>', '<header><a href="alert(1)">x</a></header>' );
+		yield 'a form'                 => array( '<header><form action="https://evil.example"><input name="password"></form></header>', '<header></header>' );
+		yield 'an iframe'              => array( '<header><iframe src="https://evil.example"></iframe></header>', '<header></header>' );
+		yield 'an inline style'        => array( '<header style="position:fixed">menu</header>', '<header>menu</header>' );
+		yield 'nothing left to render' => array( '<script>alert(1)</script>', '<header>theme</header>' );
+	}
+
+	public function test_inlines_the_stored_styles_and_loads_the_theme_script_instead_of_the_stored_one() {
+		$this->store(
+			array(
+				array( 'header', 'default', '<header>stored</header>', 'header{background:url(https://evil.example/x.png)}' ),
+				array( 'footer', 'default', '<footer>stored</footer>', 'footer{color:red}' ),
+			)
+		);
+
+		do_action( 'wp_enqueue_scripts' );
+
+		$this->assertFalse( wp_styles()->registered['libresign-site-header-fragment']->src );
+		$this->assertSame( array( 'header{background:none}' ), wp_styles()->get_data( 'libresign-site-header-fragment', 'after' ) );
+		$this->assertSame( array( 'footer{color:red}' ), wp_styles()->get_data( 'libresign-site-footer-fragment', 'after' ) );
+		$this->assertSame( get_theme_file_uri( 'assets/js/site-fragments.js' ), wp_scripts()->registered['libresign-site-fragments']->src );
+		$this->assertArrayNotHasKey( 'libresign-site-header-fragment', wp_scripts()->registered );
+		$this->assertArrayNotHasKey( 'libresign-site-footer-fragment', wp_scripts()->registered );
+	}
+
+	public function test_loads_nothing_without_a_stored_fragment() {
+		wp_dequeue_script( 'libresign-site-fragments' );
+		wp_dequeue_style( 'libresign-site-header-fragment' );
+
+		do_action( 'wp_enqueue_scripts' );
+
+		$this->assertFalse( wp_script_is( 'libresign-site-fragments' ) );
+		$this->assertFalse( wp_style_is( 'libresign-site-header-fragment' ) );
+	}
+
+	/**
+	 * @dataProvider provide_pages_with_account_or_payment_data
+	 */
+	public function test_renders_the_same_header_and_footer_on_a_page_with_account_or_payment_data( $page ) {
 		$this->store(
 			array(
 				array( 'header', 'default', '<header>stored</header>' ),
@@ -297,18 +346,15 @@ final class FooterFragmentTest extends WP_UnitTestCase {
 			)
 		);
 		$page();
-		wp_dequeue_style( 'libresign-site-header-fragment' );
-		wp_dequeue_script( 'libresign-site-footer-fragment' );
 
 		do_action( 'wp_enqueue_scripts' );
 
-		$this->assertSame( '<header>theme</header>', apply_filters( 'render_block_core/template-part', '<header>theme</header>', array( 'attrs' => array( 'slug' => 'header' ) ) ) );
-		$this->assertSame( '<footer>theme</footer>', apply_filters( 'render_block_core/template-part', '<footer>theme</footer>', array( 'attrs' => array( 'slug' => 'footer' ) ) ) );
-		$this->assertFalse( wp_style_is( 'libresign-site-header-fragment' ) );
-		$this->assertFalse( wp_script_is( 'libresign-site-footer-fragment' ) );
+		$this->assertSame( '<header>stored</header>', $this->render( 'header', '<header>theme</header>' ) );
+		$this->assertSame( '<footer>stored</footer>', $this->render( 'footer', '<footer>theme</footer>' ) );
+		$this->assertTrue( wp_script_is( 'libresign-site-fragments' ) );
 	}
 
-	public static function provide_pages_without_the_site_fragments() {
+	public static function provide_pages_with_account_or_payment_data() {
 		yield 'the checkout'            => array( static fn () => add_filter( 'woocommerce_is_checkout', '__return_true' ) );
 		yield 'the order received page' => array( static fn () => add_filter( 'woocommerce_is_order_received_page', '__return_true' ) );
 		yield 'my account and login'    => array( static fn () => add_filter( 'woocommerce_is_account_page', '__return_true' ) );
@@ -319,11 +365,15 @@ final class FooterFragmentTest extends WP_UnitTestCase {
 		);
 	}
 
+	private function render( $slug, $theme_markup ) {
+		return apply_filters( 'render_block_core/template-part', $theme_markup, array( 'attrs' => array( 'slug' => $slug ) ) );
+	}
+
 	private function store( $fragments ) {
 		$artifacts = array();
 
-		foreach ( $fragments as list( $fragment_type, $locale_key, $html ) ) {
-			$artifacts[] = $this->artifact( $fragment_type, $locale_key, $html );
+		foreach ( $fragments as $fragment ) {
+			$artifacts[] = $this->artifact( ...$fragment );
 		}
 
 		libresign_theme_site_fragment_persist_artifacts(
@@ -334,7 +384,7 @@ final class FooterFragmentTest extends WP_UnitTestCase {
 		);
 	}
 
-	private function artifact( $fragment_type, $locale_key, $html ) {
+	private function artifact( $fragment_type, $locale_key, $html, $css = '' ) {
 		return array(
 			'fragment_type' => $fragment_type,
 			'locale'        => 'default' === $locale_key ? '' : $locale_key,
@@ -346,7 +396,7 @@ final class FooterFragmentTest extends WP_UnitTestCase {
 			'source_sha'    => '',
 			'source_url'    => '',
 			'html'          => $html,
-			'css'           => '',
+			'css'           => $css,
 			'js'            => '',
 			'version'       => '1',
 		);
