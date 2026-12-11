@@ -428,12 +428,6 @@ function libresign_theme_site_fragment_locale_lookup_keys() {
  * @return array<string, mixed>|null
  */
 function libresign_theme_site_fragment_load_artifact( $fragment_type ) {
-	static $artifacts = array();
-
-	if ( array_key_exists( $fragment_type, $artifacts ) ) {
-		return $artifacts[ $fragment_type ];
-	}
-
 	$base = libresign_theme_site_fragment_storage_base_dir( $fragment_type );
 	foreach ( libresign_theme_site_fragment_locale_lookup_keys() as $locale_key ) {
 		$manifest_path = trailingslashit( $base ) . $locale_key . '/manifest.json';
@@ -460,21 +454,73 @@ function libresign_theme_site_fragment_load_artifact( $fragment_type ) {
 		$manifest['css_path']  = is_file( $css_path ) ? $css_path : '';
 		$manifest['js_path']   = is_file( $js_path ) ? $js_path : '';
 
-		$artifacts[ $fragment_type ] = $manifest;
-
-		return $artifacts[ $fragment_type ];
+		return $manifest;
 	}
-
-	$artifacts[ $fragment_type ] = null;
 
 	return null;
 }
 
-function libresign_theme_site_fragment_is_excluded_page() {
-	return ( function_exists( 'is_checkout' ) && is_checkout() )
-		|| ( function_exists( 'is_order_received_page' ) && is_order_received_page() )
-		|| ( function_exists( 'is_account_page' ) && is_account_page() )
-		|| libresign_theme_is_direct_lost_password_route();
+function libresign_theme_site_fragment_allowed_html() {
+	$global_attributes = array(
+		'id'              => true,
+		'class'           => true,
+		'role'            => true,
+		'lang'            => true,
+		'hidden'          => true,
+		'tabindex'        => true,
+		'title'           => true,
+		'aria-controls'   => true,
+		'aria-current'    => true,
+		'aria-expanded'   => true,
+		'aria-hidden'     => true,
+		'aria-label'      => true,
+		'aria-labelledby' => true,
+		'data-*'          => true,
+	);
+
+	$allowed_html = array_fill_keys(
+		array( 'header', 'footer', 'nav', 'div', 'span', 'p', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'hr', 'br', 'address', 'strong', 'em', 'small' ),
+		$global_attributes
+	);
+
+	$allowed_html['a']      = $global_attributes + array(
+		'href'     => true,
+		'hreflang' => true,
+		'rel'      => true,
+		'target'   => true,
+	);
+	$allowed_html['img']    = $global_attributes + array(
+		'alt'      => true,
+		'decoding' => true,
+		'height'   => true,
+		'loading'  => true,
+		'sizes'    => true,
+		'src'      => true,
+		'srcset'   => true,
+		'width'    => true,
+	);
+	$allowed_html['button'] = $global_attributes + array( 'type' => true );
+
+	$svg_attributes = $global_attributes + array(
+		'd'               => true,
+		'fill'            => true,
+		'focusable'       => true,
+		'height'          => true,
+		'stroke'          => true,
+		'stroke-linecap'  => true,
+		'stroke-linejoin' => true,
+		'stroke-width'    => true,
+		'transform'       => true,
+		'viewbox'         => true,
+		'width'           => true,
+		'xmlns'           => true,
+	);
+
+	foreach ( array( 'svg', 'g', 'path', 'title', 'circle', 'rect', 'line', 'polyline', 'polygon' ) as $svg_tag ) {
+		$allowed_html[ $svg_tag ] = $svg_attributes;
+	}
+
+	return $allowed_html;
 }
 
 /**
@@ -483,9 +529,11 @@ function libresign_theme_site_fragment_is_excluded_page() {
  * @return void
  */
 function libresign_theme_site_fragment_enqueue_assets() {
-	if ( is_admin() || libresign_theme_site_fragment_is_excluded_page() ) {
+	if ( is_admin() ) {
 		return;
 	}
+
+	$has_fragment = false;
 
 	foreach ( libresign_theme_site_fragment_supported_types() as $fragment_type ) {
 		$artifact = libresign_theme_site_fragment_load_artifact( $fragment_type );
@@ -493,29 +541,32 @@ function libresign_theme_site_fragment_enqueue_assets() {
 			continue;
 		}
 
-		$handle   = 'libresign-site-' . $fragment_type . '-fragment';
-		$base_url = trailingslashit( libresign_theme_site_fragment_storage_base_url( $fragment_type ) ) . $artifact['locale_key'];
+		$has_fragment = true;
 
-		if ( ! empty( $artifact['css_path'] ) ) {
-			wp_enqueue_style(
-				$handle,
-				trailingslashit( $base_url ) . $artifact['css_file'],
-				array(),
-				$artifact['version'] ?? filemtime( $artifact['css_path'] )
-			);
+		$stylesheet = empty( $artifact['css_path'] ) ? '' : SiteFragment::stylesheet( (string) file_get_contents( $artifact['css_path'] ), libresign_theme_site_origin() );
+		if ( '' === $stylesheet ) {
+			continue;
 		}
 
-		if ( ! empty( $artifact['js_path'] ) ) {
-			wp_enqueue_script(
-				$handle,
-				trailingslashit( $base_url ) . $artifact['js_file'],
-				array(),
-				$artifact['version'] ?? filemtime( $artifact['js_path'] ),
-				true
-			);
-			wp_script_add_data( $handle, 'type', 'module' );
-		}
+		$handle = 'libresign-site-' . $fragment_type . '-fragment';
+		wp_register_style( $handle, false, array(), $artifact['version'] ?? null );
+		wp_enqueue_style( $handle );
+		wp_add_inline_style( $handle, $stylesheet );
 	}
+
+	if ( ! $has_fragment ) {
+		return;
+	}
+
+	$relative_path = 'assets/js/site-fragments.js';
+
+	wp_enqueue_script(
+		'libresign-site-fragments',
+		get_theme_file_uri( $relative_path ),
+		array(),
+		(string) filemtime( get_theme_file_path( $relative_path ) ),
+		true
+	);
 }
 add_action( 'wp_enqueue_scripts', 'libresign_theme_site_fragment_enqueue_assets', 30 );
 
@@ -531,7 +582,9 @@ function libresign_theme_render_site_fragment( $fragment_type ) {
 		return '';
 	}
 
-	return (string) file_get_contents( $artifact['html_path'] );
+	$html = preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', (string) file_get_contents( $artifact['html_path'] ) ) ?? '';
+
+	return trim( wp_kses( $html, libresign_theme_site_fragment_allowed_html() ) );
 }
 
 /**
@@ -543,7 +596,7 @@ function libresign_theme_render_site_fragment( $fragment_type ) {
  */
 function libresign_theme_replace_site_fragment_template_part( $block_content, $block ) {
 	$slug = isset( $block['attrs']['slug'] ) ? (string) $block['attrs']['slug'] : '';
-	if ( ! in_array( $slug, libresign_theme_site_fragment_supported_types(), true ) || libresign_theme_site_fragment_is_excluded_page() ) {
+	if ( ! in_array( $slug, libresign_theme_site_fragment_supported_types(), true ) ) {
 		return $block_content;
 	}
 

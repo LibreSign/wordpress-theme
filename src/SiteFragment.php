@@ -140,6 +140,21 @@ final class SiteFragment {
 		return preg_replace( '/\s+data-fragment-js=("|\')[^"\']+\1/i', '', $html ) ?? $html;
 	}
 
+	public static function stylesheet( string $css, string $origin ): string {
+		$outside_strings = preg_replace( '/"(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\'/s', '', $css ) ?? '';
+		if ( str_contains( $css, '</' ) || str_contains( $outside_strings, '\\' ) ) {
+			return '';
+		}
+
+		$css = preg_replace( '/@import\b[^;]*;?/i', '', $css ) ?? '';
+
+		return preg_replace_callback(
+			'~url\(\s*("|\'|)(.*?)\1\s*\)~is',
+			static fn ( $matches ) => '' === self::same_origin_url( $origin, $matches[2] ) ? 'none' : $matches[0],
+			$css
+		) ?? '';
+	}
+
 	public static function with_absolute_urls( string $content, string $origin ): string {
 		$origin = self::origin( $origin );
 

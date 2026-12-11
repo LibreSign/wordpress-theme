@@ -151,4 +151,26 @@ final class SiteFragmentTest extends TestCase {
 		yield 'a script subtag'                => array( array( 'zh_Hant_TW' ), array( 'zh-Hant-TW', 'zh', 'default' ) );
 		yield 'nothing usable'                 => array( array( '', '-' ), array( 'default' ) );
 	}
+
+	/**
+	 * @dataProvider provide_stylesheets
+	 */
+	public function test_keeps_only_the_styles_that_load_nothing_from_another_host( $css, $expected ) {
+		$this->assertSame( $expected, SiteFragment::stylesheet( $css, 'https://libresign.coop' ) );
+	}
+
+	public static function provide_stylesheets() {
+		yield 'plain rules'                       => array( 'a{color:red}@media (width<=782px){a{color:blue}}', 'a{color:red}@media (width<=782px){a{color:blue}}' );
+		yield 'a font from the static site'       => array( '@font-face{src:url(https://libresign.coop/a.woff2)}', '@font-face{src:url(https://libresign.coop/a.woff2)}' );
+		yield 'a quoted url from the static site' => array( 'a{background:url( "https://libresign.coop/bg.png" )}', 'a{background:url( "https://libresign.coop/bg.png" )}' );
+		yield 'a root relative url'               => array( 'a{background:url(/bg.png)}', 'a{background:url(/bg.png)}' );
+		yield 'a url from another host'           => array( 'a{background:url(https://evil.example/?leak)}', 'a{background:none}' );
+		yield 'a protocol relative url'           => array( "a{background:url('//evil.example/x.png')}", 'a{background:none}' );
+		yield 'a data url'                        => array( 'a{background:url(data:image/png;base64,AAAA)}', 'a{background:none}' );
+		yield 'an import'                         => array( '@import url(https://libresign.coop/a.css);a{color:red}', 'a{color:red}' );
+		yield 'an icon in a string'               => array( 'a::before{content:"\\f101"}', 'a::before{content:"\\f101"}' );
+		yield 'an escape outside a string'        => array( 'a{background:u\\72 l(https://evil.example/)}', '' );
+		yield 'a closing style tag'               => array( 'a{color:red}</style><script>alert(1)</script>', '' );
+		yield 'empty'                             => array( '', '' );
+	}
 }
