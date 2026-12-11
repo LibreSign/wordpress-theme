@@ -12,7 +12,7 @@ services:
       retries: 20
 
   wordpress:
-    image: wordpress:7.1-php8.3-apache
+    image: wordpress:7.1.5-php8.3-apache
     depends_on:
       mariadb:
         condition: service_healthy
@@ -33,7 +33,7 @@ services:
       - ../../vendor/test-plugins/woocommerce:/var/www/html/wp-content/plugins/woocommerce:ro
 
   cli:
-    image: wordpress:cli-php8.3
+    image: wordpress:cli-3.0.1-php8.3
     profiles: ["cli"]
     user: "33:33"
     depends_on:
