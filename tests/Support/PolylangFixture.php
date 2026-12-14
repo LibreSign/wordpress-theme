@@ -5,6 +5,7 @@
 class LibreSign_Test_Polylang_Fixture {
 	public static $languages = array();
 	public static $translated = false;
+	public static $current = '';
 }
 
 function pll_the_languages( $args = array() ) {
@@ -27,4 +28,12 @@ class LibreSign_Test_Polylang_Links {
 	public function home_url( $language ) {
 		return home_url( 'en' === $language ? '/' : '/' . $language . '/' );
 	}
+}
+
+function pll_current_language( $field = 'slug' ) {
+	return LibreSign_Test_Polylang_Fixture::$current ?: false;
+}
+
+function pll_languages_list( $args = array() ) {
+	return array_keys( LibreSign_Test_Polylang_Fixture::$languages );
 }

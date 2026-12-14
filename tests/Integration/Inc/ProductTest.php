@@ -152,4 +152,30 @@ final class ProductTest extends WP_UnitTestCase {
 		$this->assertSame( array( 'month' => '3 months' ), apply_filters( 'woocommerce_subscription_periods', array( 'month' => '3 months' ), 3 ) );
 	}
 
+	public function test_product_navigation_and_public_links_preserve_the_language() {
+		require_once dirname( __DIR__, 2 ) . '/Support/PolylangFixture.php';
+		$fixture = \LibreSign_Test_Polylang_Fixture::class;
+		$fixture::$languages = array( 'en' => array(), 'pt' => array(), 'pt-pt' => array() );
+		$product = ( new StoreFactory() )->plan();
+		$post = get_post( $product->get_id() );
+		$canonical = get_permalink( $post );
+		try {
+			$fixture::$current = 'pt';
+			$this->assertSame( home_url( '/pt/?product=' . $post->post_name ), get_permalink( $post ) );
+			$this->assertSame( get_permalink( $post ), $product->get_permalink() );
+			$this->assertSame( home_url( '/pt-pt/?product=' . $post->post_name ), libresign_theme_product_localized_links( array( 'id' => $post->ID ) )->{'pt-pt'} );
+			$fixture::$current = 'en';
+			$this->assertSame( $canonical, get_permalink( $post ) );
+			$fixture::$current = 'pt';
+			$fixture::$translated = true;
+			$this->assertSame( $canonical, get_permalink( $post ) );
+			$this->assertSame( array(), (array) libresign_theme_product_localized_links( array( 'id' => $post->ID ) ) );
+			$this->assertSame( array(), (array) libresign_theme_product_localized_links( array( 'id' => 0 ) ) );
+		} finally {
+			$fixture::$current = '';
+			$fixture::$languages = array();
+			$fixture::$translated = false;
+		}
+	}
+
 }

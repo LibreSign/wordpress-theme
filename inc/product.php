@@ -194,3 +194,56 @@ add_filter( 'woocommerce_subscription_periods', function ( $periods, $number ) {
 
 	return $periods;
 }, 10, 2 );
+
+/**
+ * Resolve shared catalog product URLs without duplicating products or
+ * changing their stored permalinks.
+ */
+function libresign_theme_shared_product_link( string $url, WP_Post $post, string $language ): string {
+	if ( 'product' !== $post->post_type || 'publish' !== $post->post_status || '' === $language || ! function_exists( 'pll_is_translated_post_type' ) || pll_is_translated_post_type( 'product' ) ) {
+		return $url;
+	}
+
+	$root = libresign_theme_language_root( $language );
+
+	return '' === $root ? $url : \LibreSign\WordPressTheme\SiteFragment::shared_product_url( $root, $post->post_name );
+}
+
+add_filter( 'post_type_link', function ( $url, $post ) {
+	// Keep canonical API/admin permalinks and the default language unchanged.
+	if ( 'product' !== $post->post_type || is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ! function_exists( 'pll_current_language' ) || ! function_exists( 'pll_default_language' ) ) {
+		return $url;
+	}
+
+	$language = (string) pll_current_language( 'slug' );
+
+	return $language === (string) pll_default_language() ? $url : libresign_theme_shared_product_link( $url, $post, $language );
+}, 100, 2 );
+
+/**
+ * Export the actual localized URLs for public shared products. External
+ * storefronts can choose a language without guessing Polylang rewrite rules.
+ */
+function libresign_theme_product_localized_links( array $object ): object {
+	$post = get_post( (int) ( $object['id'] ?? 0 ) );
+	if ( ! $post instanceof WP_Post || 'product' !== $post->post_type || 'publish' !== $post->post_status || ! function_exists( 'pll_languages_list' ) || ! function_exists( 'pll_is_translated_post_type' ) || pll_is_translated_post_type( 'product' ) ) {
+		return (object) array();
+	}
+
+	$links = array();
+	foreach ( pll_languages_list( array( 'fields' => 'slug' ) ) as $language ) {
+		$url = libresign_theme_shared_product_link( '', $post, (string) $language );
+		if ( '' !== $url ) {
+			$links[ $language ] = $url;
+		}
+	}
+
+	return (object) $links;
+}
+
+add_action( 'rest_api_init', function () {
+	register_rest_field( 'product', 'localized_links', array(
+		'get_callback' => 'libresign_theme_product_localized_links',
+		'schema'       => array( 'type' => 'object', 'additionalProperties' => array( 'type' => 'string', 'format' => 'uri' ), 'readonly' => true ),
+	) );
+} );
