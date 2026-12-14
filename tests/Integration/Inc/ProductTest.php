@@ -71,4 +71,85 @@ final class ProductTest extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_localizes_swatch_markup_without_altering_variation_slug() {
+		$translate = static fn ( $translated, $original, $domain ) => 'libresign' === $domain && 'Monthly' === $original ? 'Mensal' : $translated;
+		add_filter( 'gettext', $translate, 10, 3 );
+		try {
+			$markup = '<div class="cfvsw-label-option" data-slug="monthly" data-title="Monthly"><div class="cfvsw-swatch-inner">Monthly</div></div>';
+			$actual = apply_filters( 'woocommerce_dropdown_variation_attribute_options_html', $markup, array( 'attribute' => 'term-length' ) );
+			$this->assertStringContainsString( 'data-slug="monthly"', $actual );
+			$this->assertStringContainsString( 'data-title="Mensal"', $actual );
+			$this->assertStringContainsString( '>Mensal</div>', $actual );
+			$this->assertSame( $markup, apply_filters( 'woocommerce_dropdown_variation_attribute_options_html', $markup, array( 'attribute' => 'other' ) ) );
+			$this->assertSame( 'Mensal', __( 'Monthly', 'libresign' ) );
+			$unrelated = '<div class="cfvsw-label-option" data-slug="other" data-title="Other"><div class="cfvsw-swatch-inner">Other</div></div>';
+			$this->assertSame( $unrelated, apply_filters( 'woocommerce_dropdown_variation_attribute_options_html', $unrelated, array( 'attribute' => 'term-length' ) ) );
+		} finally {
+			remove_filter( 'gettext', $translate, 10 );
+		}
+	}
+
+	public function test_falls_back_only_when_the_upstream_translation_is_missing() {
+		$strings = array(
+			'Sale',
+			'Sale!',
+			'Product on sale: %s',
+			'Product on sale',
+			'Choose an option',
+			'Clear',
+			'%s quantity',
+			'Quantity',
+			'Product quantity',
+			'Additional information',
+			'Reviews (%d)',
+			'Reviews',
+			'There are no reviews yet.',
+			'Be the first to review &ldquo;%s&rdquo;',
+			'Your rating',
+			'Rate&hellip;',
+			'Perfect',
+			'Good',
+			'Average',
+			'Not that bad',
+			'Very poor',
+			'Your review',
+			'Name',
+			'Email',
+			'You may also like&hellip;',
+			'From:',
+			'Select options',
+			'This product has multiple variants. The options may be chosen on the product page',
+			'Login',
+			'Username or email address',
+			'Required',
+			'Password',
+			'Remember me',
+			'Log in',
+			'Lost your password?',
+			'Username',
+			'Email address',
+			'Register',
+			'A link to set a new password will be sent to your email address.',
+			'Store',
+			'Cart',
+			'Checkout',
+			'Home',
+			'Default sorting',
+			'Sort by popularity',
+			'Sort by average rating',
+			'Sort by latest',
+			'Sort by price: low to high',
+			'Sort by price: high to low',
+		);
+		foreach ( $strings as $original ) {
+			$this->assertSame( $original, apply_filters( 'gettext', $original, $original, 'woocommerce' ) );
+		}
+		$this->assertSame( 'Already translated', apply_filters( 'gettext', 'Already translated', 'Sale', 'woocommerce' ) );
+		$this->assertSame( 'Other', apply_filters( 'gettext', 'Other', 'Other', 'woocommerce' ) );
+		$this->assertSame( 'Sale', apply_filters( 'gettext', 'Sale', 'Sale', 'another-domain' ) );
+		$this->assertSame( array( 'month' => 'month' ), apply_filters( 'woocommerce_subscription_periods', array( 'month' => 'month' ), 1 ) );
+		$this->assertSame( array( 'month' => 'mês' ), apply_filters( 'woocommerce_subscription_periods', array( 'month' => 'mês' ), 1 ) );
+		$this->assertSame( array( 'month' => '3 months' ), apply_filters( 'woocommerce_subscription_periods', array( 'month' => '3 months' ), 3 ) );
+	}
+
 }

@@ -18,3 +18,13 @@ function pll_is_translated_post_type( $post_type ) {
 function pll_default_language() {
 	return 'en';
 }
+
+function PLL() {
+	return (object) array( 'links_model' => new LibreSign_Test_Polylang_Links() );
+}
+
+class LibreSign_Test_Polylang_Links {
+	public function home_url( $language ) {
+		return home_url( 'en' === $language ? '/' : '/' . $language . '/' );
+	}
+}

@@ -25,3 +25,14 @@ function libresign_theme_get_plans_url() {
 
 	return '';
 }
+
+add_filter( 'woocommerce_get_shop_page_permalink', function ( $url ) {
+	if ( ! function_exists( 'pll_current_language' ) || ! function_exists( 'pll_is_translated_post_type' ) || pll_is_translated_post_type( 'product' ) ) {
+		return $url;
+	}
+
+	$language = (string) pll_current_language( 'slug' );
+	$root = '' !== $language ? libresign_theme_language_root( $language ) : '';
+
+	return '' === $root ? $url : add_query_arg( 'post_type', 'product', $root );
+} );

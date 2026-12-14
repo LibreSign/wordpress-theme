@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libresign 1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/app\n"
-"POT-Creation-Date: 2026-12-14T02:44:30+00:00\n"
+"POT-Creation-Date: 2026-12-14T02:55:22+00:00\n"
 "PO-Revision-Date: 2026-12-14 00:00+0000\n"
 "Last-Translator: LibreSign contributors\n"
 "Language-Team: fr_FR\n"
@@ -281,6 +281,232 @@ msgstr "S'abonner maintenant"
 #: inc/product.php:85
 msgid "Related products"
 msgstr "Produits associés"
+
+#: inc/product.php:127
+msgid "Sale"
+msgstr "Promo"
+
+#: inc/product.php:128
+msgid "Sale!"
+msgstr "Promo !"
+
+#. translators: Sale badge text.
+#: inc/product.php:130
+#, php-format
+msgid "Product on sale: %s"
+msgstr "Produit en promotion : %s"
+
+#: inc/product.php:131
+msgid "Product on sale"
+msgstr "Produit en promotion"
+
+#: inc/product.php:132
+msgid "Choose an option"
+msgstr "Choisir une option"
+
+#: inc/product.php:133
+msgid "Clear"
+msgstr "Effacer"
+
+#. translators: Product name.
+#: inc/product.php:135
+#, php-format
+msgid "%s quantity"
+msgstr "quantité de %s"
+
+#: inc/product.php:136
+msgid "Quantity"
+msgstr "Quantité"
+
+#: inc/product.php:137
+msgid "Product quantity"
+msgstr "Quantité de produits"
+
+#: inc/product.php:138
+msgid "Additional information"
+msgstr "Informations complémentaires"
+
+#. translators: Number of reviews.
+#: inc/product.php:140
+#, php-format
+msgid "Reviews (%d)"
+msgstr "Avis (%d)"
+
+#: inc/product.php:141
+msgid "Reviews"
+msgstr "Avis"
+
+#: inc/product.php:142
+msgid "There are no reviews yet."
+msgstr "Il n’y a pas encore d’avis."
+
+#. translators: Product name.
+#: inc/product.php:144
+#, php-format
+msgid "Be the first to review &ldquo;%s&rdquo;"
+msgstr "Soyez le premier à laisser votre avis sur &ldquo;%s&rdquo;"
+
+#: inc/product.php:145
+msgid "Your rating"
+msgstr "Votre note"
+
+#: inc/product.php:146
+msgid "Rate&hellip;"
+msgstr "Évaluation..."
+
+#: inc/product.php:147
+msgid "Perfect"
+msgstr "Parfait"
+
+#: inc/product.php:148
+msgid "Good"
+msgstr "Bon"
+
+#: inc/product.php:149
+msgid "Average"
+msgstr "Moyen"
+
+#: inc/product.php:150
+msgid "Not that bad"
+msgstr "Pas mal"
+
+#: inc/product.php:151
+msgid "Very poor"
+msgstr "Très mauvais"
+
+#: inc/product.php:152
+msgid "Your review"
+msgstr "Votre avis"
+
+#: inc/product.php:153
+msgid "Name"
+msgstr "Nom"
+
+#: inc/product.php:154
+msgid "Email"
+msgstr "E-mail"
+
+#: inc/product.php:155
+msgid "You may also like&hellip;"
+msgstr "Vous aimerez peut-être aussi&hellip;"
+
+#: inc/product.php:156
+msgid "From:"
+msgstr "À partir de :"
+
+#: inc/product.php:157
+msgid "Select options"
+msgstr "Choix des options"
+
+#: inc/product.php:158
+msgid ""
+"This product has multiple variants. The options may be chosen on the product"
+" page"
+msgstr ""
+"Ce produit a plusieurs variantes. Les options peuvent être choisies sur la "
+"page du produit"
+
+#: inc/product.php:159
+msgid "Login"
+msgstr "Se connecter"
+
+#: inc/product.php:160
+msgid "Username or email address"
+msgstr "Identifiant ou e-mail"
+
+#: inc/product.php:161
+msgid "Required"
+msgstr "Obligatoire"
+
+#: inc/product.php:162
+msgid "Password"
+msgstr "Mot de passe"
+
+#: inc/product.php:163
+msgid "Remember me"
+msgstr "Se souvenir de moi"
+
+#: inc/product.php:164
+msgid "Log in"
+msgstr "Se connecter"
+
+#: inc/product.php:165
+msgid "Lost your password?"
+msgstr "Mot de passe perdu ?"
+
+#: inc/product.php:166
+msgid "Username"
+msgstr "Identifiant"
+
+#: inc/product.php:167
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+#: inc/product.php:168
+msgid "Register"
+msgstr "S’inscrire"
+
+#: inc/product.php:169
+msgid "A link to set a new password will be sent to your email address."
+msgstr ""
+"Un lien permettant de définir un nouveau mot de passe sera envoyé à votre "
+"adresse e-mail."
+
+#: inc/product.php:170
+msgid "Store"
+msgstr "Boutique"
+
+#: inc/product.php:171
+msgid "Cart"
+msgstr "Panier"
+
+#: inc/product.php:172
+msgid "Checkout"
+msgstr "Commander"
+
+#: inc/product.php:173
+msgid "Home"
+msgstr "Accueil"
+
+#: inc/product.php:174
+msgid "Default sorting"
+msgstr "Tri par défaut"
+
+#: inc/product.php:175
+msgid "Sort by popularity"
+msgstr "Tri par popularité"
+
+#: inc/product.php:176
+msgid "Sort by average rating"
+msgstr "Tri par notes moyennes"
+
+#: inc/product.php:177
+msgid "Sort by latest"
+msgstr "Tri du plus récent au plus ancien"
+
+#: inc/product.php:178
+msgid "Sort by price: low to high"
+msgstr "Tri par tarif croissant"
+
+#: inc/product.php:179
+msgid "Sort by price: high to low"
+msgstr "Tri par tarif décroissant"
+
+#: inc/product.php:189
+msgid "day"
+msgstr "jour"
+
+#: inc/product.php:189
+msgid "week"
+msgstr "semaine"
+
+#: inc/product.php:189
+msgid "month"
+msgstr "mois"
+
+#: inc/product.php:189
+msgid "year"
+msgstr "an"
 
 #: inc/registration.php:45
 msgid "You must accept the terms to create your workspace."

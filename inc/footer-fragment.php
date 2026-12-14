@@ -644,6 +644,23 @@ function libresign_theme_site_fragment_language_menu( $html, $languages ) {
 }
 
 /**
+ * Use Polylang's routing model instead of guessing permalink prefixes.
+ * Its root URL is distinct from the translated static front page.
+ */
+function libresign_theme_language_root( string $language ): string {
+	if ( ! function_exists( 'PLL' ) ) {
+		return '';
+	}
+
+	$polylang = PLL();
+	if ( ! isset( $polylang->links_model ) || ! is_callable( array( $polylang->links_model, 'home_url' ) ) ) {
+		return '';
+	}
+
+	return (string) $polylang->links_model->home_url( $language );
+}
+
+/**
  * Resolve the current request's language URLs through Polylang.
  */
 function libresign_theme_site_fragment_languages() {
@@ -657,19 +674,18 @@ function libresign_theme_site_fragment_languages() {
 	}
 
 	$product = get_queried_object();
-	$options = get_option( 'polylang', array() );
-	if ( is_singular( 'product' ) && $product instanceof WP_Post && function_exists( 'pll_is_translated_post_type' ) && function_exists( 'pll_default_language' ) && ! pll_is_translated_post_type( 'product' ) && 1 === (int) ( $options['force_lang'] ?? 0 ) ) {
-		// Directory-mode Polylang supports the product query var at each language root.
-		// Do not duplicate product records or invent translated product permalinks.
+	$is_shared = function_exists( 'pll_is_translated_post_type' ) && ! pll_is_translated_post_type( 'product' );
+	$is_product = $is_shared && is_singular( 'product' ) && $product instanceof WP_Post;
+	$is_shop = $is_shared && function_exists( 'is_shop' ) && is_shop();
+	if ( $is_product || $is_shop ) {
 		foreach ( $languages as &$entry ) {
-			$entry['url'] = SiteFragment::shared_product_url(
-				(string) get_option( 'home' ),
-				$product->post_name,
-				(string) $entry['slug'],
-				(string) pll_default_language(),
-				! empty( $options['hide_default'] ),
-				! empty( $options['rewrite'] )
-			);
+			$root = libresign_theme_language_root( (string) $entry['slug'] );
+			if ( '' === $root ) {
+				continue;
+			}
+			$entry['url'] = $is_product
+				? SiteFragment::shared_product_url( $root, $product->post_name )
+				: add_query_arg( 'post_type', 'product', $root );
 		}
 		unset( $entry );
 	}

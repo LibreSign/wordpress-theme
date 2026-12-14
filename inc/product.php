@@ -87,3 +87,110 @@ add_filter( 'render_block_core/heading', function ( $html ) {
 
 	return $processor->get_updated_html();
 } );
+
+/**
+ * The swatches plugin builds its own labels from stored values after the
+ * WooCommerce dropdown filter. Localize labels, never data-slug.
+ */
+add_filter( 'woocommerce_dropdown_variation_attribute_options_html', function ( $html, $args ) {
+	if ( 'term-length' !== sanitize_title( $args['attribute'] ?? '' ) ) {
+		return $html;
+	}
+
+	$processor = new WP_HTML_Tag_Processor( $html );
+	while ( $processor->next_tag( array( 'class_name' => 'cfvsw-label-option' ) ) ) {
+		$slug = $processor->get_attribute( 'data-slug' );
+		if ( ! in_array( $slug, array( 'monthly', 'yearly' ), true ) ) {
+			continue;
+		}
+
+		$label = libresign_theme_product_label( $slug );
+		$processor->set_attribute( 'data-title', $label );
+		if ( $processor->next_tag( array( 'class_name' => 'cfvsw-swatch-inner' ) ) && $processor->next_token() ) {
+			$processor->set_modifiable_text( $label );
+		}
+	}
+
+	return $processor->get_updated_html();
+}, 1000, 2 );
+
+/**
+ * Supply translations for customer-facing strings absent from upstream packs.
+ * Keep existing upstream translations, and do not intercept other domains.
+ */
+add_filter( 'gettext', function ( $translated, $text, $domain ) {
+	if ( $translated !== $text || ! in_array( $domain, array( 'woocommerce', 'woocommerce-subscriptions', 'variation-swatches-woo' ), true ) ) {
+		return $translated;
+	}
+
+	return match ( $text ) {
+		'Sale' => __( 'Sale', 'libresign' ),
+		'Sale!' => __( 'Sale!', 'libresign' ),
+		/* translators: Sale badge text. */
+		'Product on sale: %s' => __( 'Product on sale: %s', 'libresign' ),
+		'Product on sale' => __( 'Product on sale', 'libresign' ),
+		'Choose an option' => __( 'Choose an option', 'libresign' ),
+		'Clear' => __( 'Clear', 'libresign' ),
+		/* translators: Product name. */
+		'%s quantity' => __( '%s quantity', 'libresign' ),
+		'Quantity' => __( 'Quantity', 'libresign' ),
+		'Product quantity' => __( 'Product quantity', 'libresign' ),
+		'Additional information' => __( 'Additional information', 'libresign' ),
+		/* translators: Number of reviews. */
+		'Reviews (%d)' => __( 'Reviews (%d)', 'libresign' ),
+		'Reviews' => __( 'Reviews', 'libresign' ),
+		'There are no reviews yet.' => __( 'There are no reviews yet.', 'libresign' ),
+		/* translators: Product name. */
+		'Be the first to review &ldquo;%s&rdquo;' => __( 'Be the first to review &ldquo;%s&rdquo;', 'libresign' ),
+		'Your rating' => __( 'Your rating', 'libresign' ),
+		'Rate&hellip;' => __( 'Rate&hellip;', 'libresign' ),
+		'Perfect' => __( 'Perfect', 'libresign' ),
+		'Good' => __( 'Good', 'libresign' ),
+		'Average' => __( 'Average', 'libresign' ),
+		'Not that bad' => __( 'Not that bad', 'libresign' ),
+		'Very poor' => __( 'Very poor', 'libresign' ),
+		'Your review' => __( 'Your review', 'libresign' ),
+		'Name' => __( 'Name', 'libresign' ),
+		'Email' => __( 'Email', 'libresign' ),
+		'You may also like&hellip;' => __( 'You may also like&hellip;', 'libresign' ),
+		'From:' => __( 'From:', 'libresign' ),
+		'Select options' => __( 'Select options', 'libresign' ),
+		'This product has multiple variants. The options may be chosen on the product page' => __( 'This product has multiple variants. The options may be chosen on the product page', 'libresign' ),
+		'Login' => __( 'Login', 'libresign' ),
+		'Username or email address' => __( 'Username or email address', 'libresign' ),
+		'Required' => __( 'Required', 'libresign' ),
+		'Password' => __( 'Password', 'libresign' ),
+		'Remember me' => __( 'Remember me', 'libresign' ),
+		'Log in' => __( 'Log in', 'libresign' ),
+		'Lost your password?' => __( 'Lost your password?', 'libresign' ),
+		'Username' => __( 'Username', 'libresign' ),
+		'Email address' => __( 'Email address', 'libresign' ),
+		'Register' => __( 'Register', 'libresign' ),
+		'A link to set a new password will be sent to your email address.' => __( 'A link to set a new password will be sent to your email address.', 'libresign' ),
+		'Store' => __( 'Store', 'libresign' ),
+		'Cart' => __( 'Cart', 'libresign' ),
+		'Checkout' => __( 'Checkout', 'libresign' ),
+		'Home' => __( 'Home', 'libresign' ),
+		'Default sorting' => __( 'Default sorting', 'libresign' ),
+		'Sort by popularity' => __( 'Sort by popularity', 'libresign' ),
+		'Sort by average rating' => __( 'Sort by average rating', 'libresign' ),
+		'Sort by latest' => __( 'Sort by latest', 'libresign' ),
+		'Sort by price: low to high' => __( 'Sort by price: low to high', 'libresign' ),
+		'Sort by price: high to low' => __( 'Sort by price: high to low', 'libresign' ),
+		default => $translated,
+	};
+}, 10, 3 );
+
+add_filter( 'woocommerce_subscription_periods', function ( $periods, $number ) {
+	if ( 1 !== (int) $number ) {
+		return $periods;
+	}
+
+	foreach ( array( 'day' => __( 'day', 'libresign' ), 'week' => __( 'week', 'libresign' ), 'month' => __( 'month', 'libresign' ), 'year' => __( 'year', 'libresign' ) ) as $key => $translation ) {
+		if ( isset( $periods[ $key ] ) && $key === $periods[ $key ] ) {
+			$periods[ $key ] = $translation;
+		}
+	}
+
+	return $periods;
+}, 10, 2 );

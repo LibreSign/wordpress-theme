@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libresign 1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/app\n"
-"POT-Creation-Date: 2026-12-14T02:44:30+00:00\n"
+"POT-Creation-Date: 2026-12-14T02:55:22+00:00\n"
 "PO-Revision-Date: 2026-12-14 00:00+0000\n"
 "Last-Translator: LibreSign contributors\n"
 "Language-Team: cs_CZ\n"
@@ -276,6 +276,229 @@ msgstr "Předplatit nyní"
 #: inc/product.php:85
 msgid "Related products"
 msgstr "Související produkty"
+
+#: inc/product.php:127
+msgid "Sale"
+msgstr "Sleva"
+
+#: inc/product.php:128
+msgid "Sale!"
+msgstr "Sleva!"
+
+#. translators: Sale badge text.
+#: inc/product.php:130
+#, php-format
+msgid "Product on sale: %s"
+msgstr "Produkt ve slevě: %s"
+
+#: inc/product.php:131
+msgid "Product on sale"
+msgstr "Produkt za akční cenu"
+
+#: inc/product.php:132
+msgid "Choose an option"
+msgstr "Vyberte možnost"
+
+#: inc/product.php:133
+msgid "Clear"
+msgstr "Vyčistit"
+
+#. translators: Product name.
+#: inc/product.php:135
+#, php-format
+msgid "%s quantity"
+msgstr "%s množství"
+
+#: inc/product.php:136
+msgid "Quantity"
+msgstr "Množství"
+
+#: inc/product.php:137
+msgid "Product quantity"
+msgstr "Množství"
+
+#: inc/product.php:138
+msgid "Additional information"
+msgstr "Další informace"
+
+#. translators: Number of reviews.
+#: inc/product.php:140
+#, php-format
+msgid "Reviews (%d)"
+msgstr "Hodnocení (%d)"
+
+#: inc/product.php:141
+msgid "Reviews"
+msgstr "Recenze"
+
+#: inc/product.php:142
+msgid "There are no reviews yet."
+msgstr "Zatím zde nejsou žádné recenze."
+
+#. translators: Product name.
+#: inc/product.php:144
+#, php-format
+msgid "Be the first to review &ldquo;%s&rdquo;"
+msgstr "Buďte první, kdo ohodnotí &bdquo;%s&ldquo;"
+
+#: inc/product.php:145
+msgid "Your rating"
+msgstr "Vaše hodnocení"
+
+#: inc/product.php:146
+msgid "Rate&hellip;"
+msgstr "Hodnotit&hellip;"
+
+#: inc/product.php:147
+msgid "Perfect"
+msgstr "Skvělý"
+
+#: inc/product.php:148
+msgid "Good"
+msgstr "Dobrý"
+
+#: inc/product.php:149
+msgid "Average"
+msgstr "Průměrný"
+
+#: inc/product.php:150
+msgid "Not that bad"
+msgstr "Ne tak špatný"
+
+#: inc/product.php:151
+msgid "Very poor"
+msgstr "Velmi slabý"
+
+#: inc/product.php:152
+msgid "Your review"
+msgstr "Vaše recenze"
+
+#: inc/product.php:153
+msgid "Name"
+msgstr "Jméno"
+
+#: inc/product.php:154
+msgid "Email"
+msgstr "E-mail"
+
+#: inc/product.php:155
+msgid "You may also like&hellip;"
+msgstr "Mohlo by se Vám líbit&hellip;"
+
+#: inc/product.php:156
+msgid "From:"
+msgstr "Od:"
+
+#: inc/product.php:157
+msgid "Select options"
+msgstr "Výběr možností"
+
+#: inc/product.php:158
+msgid ""
+"This product has multiple variants. The options may be chosen on the product"
+" page"
+msgstr ""
+"Tento produkt má více variant. Možnosti lze vybrat na stránce produktu"
+
+#: inc/product.php:159
+msgid "Login"
+msgstr "Přihlášení"
+
+#: inc/product.php:160
+msgid "Username or email address"
+msgstr "Uživatelské jméno nebo e-mail"
+
+#: inc/product.php:161
+msgid "Required"
+msgstr "Povinné"
+
+#: inc/product.php:162
+msgid "Password"
+msgstr "Heslo"
+
+#: inc/product.php:163
+msgid "Remember me"
+msgstr "Zapamatujte si mě"
+
+#: inc/product.php:164
+msgid "Log in"
+msgstr "Přihlásit se"
+
+#: inc/product.php:165
+msgid "Lost your password?"
+msgstr "Zapomněli jste heslo?"
+
+#: inc/product.php:166
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+#: inc/product.php:167
+msgid "Email address"
+msgstr "E-mailová adresa"
+
+#: inc/product.php:168
+msgid "Register"
+msgstr "Registrovat se"
+
+#: inc/product.php:169
+msgid "A link to set a new password will be sent to your email address."
+msgstr "Na váš e-mail bude zaslán odkaz pro nastavení nového hesla."
+
+#: inc/product.php:170
+msgid "Store"
+msgstr "Obchod"
+
+#: inc/product.php:171
+msgid "Cart"
+msgstr "Košík"
+
+#: inc/product.php:172
+msgid "Checkout"
+msgstr "Pokladna"
+
+#: inc/product.php:173
+msgid "Home"
+msgstr "Domů"
+
+#: inc/product.php:174
+msgid "Default sorting"
+msgstr "Výchozí třídění"
+
+#: inc/product.php:175
+msgid "Sort by popularity"
+msgstr "Seřadit podle oblíbenosti"
+
+#: inc/product.php:176
+msgid "Sort by average rating"
+msgstr "Seřadit podle průměrného hodnocení"
+
+#: inc/product.php:177
+msgid "Sort by latest"
+msgstr "Seřadit od nejnovějších"
+
+#: inc/product.php:178
+msgid "Sort by price: low to high"
+msgstr "Seřadit podle ceny: od nejnižší k nejvyšší"
+
+#: inc/product.php:179
+msgid "Sort by price: high to low"
+msgstr "Seřadit podle ceny: od nejvyšší k nejnižší"
+
+#: inc/product.php:189
+msgid "day"
+msgstr "den"
+
+#: inc/product.php:189
+msgid "week"
+msgstr "týden"
+
+#: inc/product.php:189
+msgid "month"
+msgstr "měsíc"
+
+#: inc/product.php:189
+msgid "year"
+msgstr "rok"
 
 #: inc/registration.php:45
 msgid "You must accept the terms to create your workspace."

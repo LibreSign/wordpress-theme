@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libresign 1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/app\n"
-"POT-Creation-Date: 2026-12-14T02:44:30+00:00\n"
+"POT-Creation-Date: 2026-12-14T02:55:22+00:00\n"
 "PO-Revision-Date: 2026-12-14 00:00+0000\n"
 "Last-Translator: LibreSign contributors\n"
 "Language-Team: ta_IN\n"
@@ -279,6 +279,232 @@ msgstr "இப்போதே சந்தா பெறுக"
 #: inc/product.php:85
 msgid "Related products"
 msgstr "தொடர்புடைய தயாரிப்புகள்"
+
+#: inc/product.php:127
+msgid "Sale"
+msgstr "சலுகை"
+
+#: inc/product.php:128
+msgid "Sale!"
+msgstr "சலுகை!"
+
+#. translators: Sale badge text.
+#: inc/product.php:130
+#, php-format
+msgid "Product on sale: %s"
+msgstr "சலுகையில் உள்ள தயாரிப்பு: %s"
+
+#: inc/product.php:131
+msgid "Product on sale"
+msgstr "சலுகையில் உள்ள தயாரிப்பு"
+
+#: inc/product.php:132
+msgid "Choose an option"
+msgstr "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்"
+
+#: inc/product.php:133
+msgid "Clear"
+msgstr "அழிக்கவும்"
+
+#. translators: Product name.
+#: inc/product.php:135
+#, php-format
+msgid "%s quantity"
+msgstr "%s அளவு"
+
+#: inc/product.php:136
+msgid "Quantity"
+msgstr "அளவு"
+
+#: inc/product.php:137
+msgid "Product quantity"
+msgstr "தயாரிப்பின் அளவு"
+
+#: inc/product.php:138
+msgid "Additional information"
+msgstr "கூடுதல் தகவல்"
+
+#. translators: Number of reviews.
+#: inc/product.php:140
+#, php-format
+msgid "Reviews (%d)"
+msgstr "மதிப்புரைகள் (%d)"
+
+#: inc/product.php:141
+msgid "Reviews"
+msgstr "மதிப்புரைகள்"
+
+#: inc/product.php:142
+msgid "There are no reviews yet."
+msgstr "இதுவரை மதிப்புரைகள் இல்லை."
+
+#. translators: Product name.
+#: inc/product.php:144
+#, php-format
+msgid "Be the first to review &ldquo;%s&rdquo;"
+msgstr "&ldquo;%s&rdquo; பற்றி முதலில் மதிப்புரை எழுதுங்கள்"
+
+#: inc/product.php:145
+msgid "Your rating"
+msgstr "உங்கள் மதிப்பீடு"
+
+#: inc/product.php:146
+msgid "Rate&hellip;"
+msgstr "மதிப்பிடுக&hellip;"
+
+#: inc/product.php:147
+msgid "Perfect"
+msgstr "மிகச் சிறப்பு"
+
+#: inc/product.php:148
+msgid "Good"
+msgstr "நன்று"
+
+#: inc/product.php:149
+msgid "Average"
+msgstr "சராசரி"
+
+#: inc/product.php:150
+msgid "Not that bad"
+msgstr "பரவாயில்லை"
+
+#: inc/product.php:151
+msgid "Very poor"
+msgstr "மிக மோசம்"
+
+#: inc/product.php:152
+msgid "Your review"
+msgstr "உங்கள் மதிப்புரை"
+
+#: inc/product.php:153
+msgid "Name"
+msgstr "பெயர்"
+
+#: inc/product.php:154
+msgid "Email"
+msgstr "மின்னஞ்சல்"
+
+#: inc/product.php:155
+msgid "You may also like&hellip;"
+msgstr "இவையும் உங்களுக்குப் பிடிக்கலாம்&hellip;"
+
+#: inc/product.php:156
+msgid "From:"
+msgstr "இதிலிருந்து:"
+
+#: inc/product.php:157
+msgid "Select options"
+msgstr "விருப்பங்களைத் தேர்ந்தெடுக்கவும்"
+
+#: inc/product.php:158
+msgid ""
+"This product has multiple variants. The options may be chosen on the product"
+" page"
+msgstr ""
+"இந்த தயாரிப்பில் பல வகைகள் உள்ளன. தயாரிப்புப் பக்கத்தில் விருப்பங்களைத் "
+"தேர்ந்தெடுக்கலாம்"
+
+#: inc/product.php:159
+msgid "Login"
+msgstr "உள்நுழைவு"
+
+#: inc/product.php:160
+msgid "Username or email address"
+msgstr "பயனர்பெயர் அல்லது மின்னஞ்சல் முகவரி"
+
+#: inc/product.php:161
+msgid "Required"
+msgstr "தேவை"
+
+#: inc/product.php:162
+msgid "Password"
+msgstr "கடவுச்சொல்"
+
+#: inc/product.php:163
+msgid "Remember me"
+msgstr "என்னை நினைவில் கொள்க"
+
+#: inc/product.php:164
+msgid "Log in"
+msgstr "உள்நுழைக"
+
+#: inc/product.php:165
+msgid "Lost your password?"
+msgstr "கடவுச்சொல்லை மறந்துவிட்டீர்களா?"
+
+#: inc/product.php:166
+msgid "Username"
+msgstr "பயனர்பெயர்"
+
+#: inc/product.php:167
+msgid "Email address"
+msgstr "மின்னஞ்சல் முகவரி"
+
+#: inc/product.php:168
+msgid "Register"
+msgstr "பதிவுசெய்க"
+
+#: inc/product.php:169
+msgid "A link to set a new password will be sent to your email address."
+msgstr ""
+"புதிய கடவுச்சொல்லை அமைப்பதற்கான இணைப்பு உங்கள் மின்னஞ்சல் முகவரிக்கு "
+"அனுப்பப்படும்."
+
+#: inc/product.php:170
+msgid "Store"
+msgstr "கடை"
+
+#: inc/product.php:171
+msgid "Cart"
+msgstr "வண்டி"
+
+#: inc/product.php:172
+msgid "Checkout"
+msgstr "கட்டணம் செலுத்துதல்"
+
+#: inc/product.php:173
+msgid "Home"
+msgstr "முகப்புப் பக்கம்"
+
+#: inc/product.php:174
+msgid "Default sorting"
+msgstr "இயல்புநிலை வரிசை"
+
+#: inc/product.php:175
+msgid "Sort by popularity"
+msgstr "பிரபலத்தின்படி வரிசைப்படுத்துக"
+
+#: inc/product.php:176
+msgid "Sort by average rating"
+msgstr "சராசரி மதிப்பீட்டின்படி வரிசைப்படுத்துக"
+
+#: inc/product.php:177
+msgid "Sort by latest"
+msgstr "புதியவற்றின்படி வரிசைப்படுத்துக"
+
+#: inc/product.php:178
+msgid "Sort by price: low to high"
+msgstr "விலை: குறைந்ததிலிருந்து அதிகமானது"
+
+#: inc/product.php:179
+msgid "Sort by price: high to low"
+msgstr "விலை: அதிகமானதிலிருந்து குறைந்தது"
+
+#: inc/product.php:189
+msgid "day"
+msgstr "நாள்"
+
+#: inc/product.php:189
+msgid "week"
+msgstr "வாரம்"
+
+#: inc/product.php:189
+msgid "month"
+msgstr "மாதம்"
+
+#: inc/product.php:189
+msgid "year"
+msgstr "ஆண்டு"
 
 #: inc/registration.php:45
 msgid "You must accept the terms to create your workspace."
