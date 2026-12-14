@@ -411,8 +411,8 @@ function libresign_theme_site_fragment_locale_lookup_keys() {
 	$candidates = array();
 
 	if ( function_exists( 'pll_current_language' ) ) {
-		$candidates[] = (string) pll_current_language( 'slug' );
 		$candidates[] = (string) pll_current_language( 'locale' );
+		$candidates[] = (string) pll_current_language( 'slug' );
 	}
 
 	$candidates[] = (string) determine_locale();
@@ -583,6 +583,12 @@ function libresign_theme_site_fragment_language_menu( $html, $languages ) {
 		$slug = (string) $entry['slug'];
 		$tags[ SiteFragment::language_tag( $slug ) ] = $entry;
 		$tags[ SiteFragment::language_tag( (string) $entry['locale'] ) ] = $entry;
+	}
+
+	// The static site calls European Portuguese "pt" and Brazilian Portuguese "pt-BR".
+	// Prefer the exact locales over the historic WordPress slug "pt" for pt_BR.
+	if ( isset( $tags['pt-PT'] ) ) {
+		$tags['pt'] = $tags['pt-PT'];
 	}
 
 	$processor = new WP_HTML_Tag_Processor( $html );
