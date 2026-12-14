@@ -1,0 +1,1730 @@
+# Copyright (C) 2026 LibreCode
+# Distributed under the GNU General Public License v2 or later.
+# Inherited theme translations from WordPress.org translation projects Twenty Twenty-Four and Twenty Twenty-Five.
+# LibreSign-specific and remaining catalog entries translated for this localization update.
+msgid ""
+msgstr ""
+"Project-Id-Version: libresign 1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/app\n"
+"POT-Creation-Date: 2026-12-14T02:44:30+00:00\n"
+"PO-Revision-Date: 2026-12-14 00:00+0000\n"
+"Last-Translator: LibreSign contributors\n"
+"Language-Team: nb_NO\n"
+"Language: nb_NO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: libresign\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "libresign"
+msgstr "libresign"
+
+#. Description of the theme
+#: style.css:6
+msgid "Nosso tema"
+msgstr "Temaet vårt"
+
+#. Author of the theme
+#: style.css:4
+msgid "LibreCode"
+msgstr "LibreCode"
+
+#: inc/account.php:111
+msgid ""
+"Enter your email or username and we will send you a link to reset your "
+"password."
+msgstr ""
+"Oppgi e-postadressen eller brukernavnet ditt, så sender vi deg en lenke for "
+"å tilbakestille passordet."
+
+#: inc/account.php:120
+msgid "Email or username"
+msgstr "E-post eller brukernavn"
+
+#: inc/account.php:128
+msgid "Send reset link"
+msgstr "Send lenke for tilbakestilling"
+
+#: inc/account.php:132
+msgid "Back to sign in"
+msgstr "Tilbake til innlogging"
+
+#: inc/account.php:226
+msgid "Lost password"
+msgstr "Glemt passord"
+
+#: inc/checkout.php:21
+msgid "I agree to the terms and privacy policy before placing the order."
+msgstr ""
+"Jeg godtar vilkårene og personvernerklæringen før jeg legger inn "
+"bestillingen."
+
+#: inc/checkout.php:25 inc/checkout.php:38
+msgid "You must agree to the policies before completing the purchase."
+msgstr "Du må godta retningslinjene før du fullfører kjøpet."
+
+#. translators: %s: policy page link
+#: inc/checkout.php:50
+#, php-format
+msgid "Read the %s."
+msgstr "Les %s."
+
+#: inc/checkout.php:54
+msgid "terms and privacy policy"
+msgstr "vilkårene og personvernerklæringen"
+
+#: inc/cpf-cnpj.php:30 inc/cpf-cnpj.php:124
+msgid "CPF or CNPJ"
+msgstr "CPF eller CNPJ"
+
+#: inc/cpf-cnpj.php:60 inc/cpf-cnpj.php:127
+msgid "Please enter your CPF or CNPJ."
+msgstr "Oppgi CPF eller CNPJ."
+
+#: inc/cpf-cnpj.php:61
+msgid "Please enter a valid CNPJ."
+msgstr "Oppgi et gyldig CNPJ."
+
+#: inc/cpf-cnpj.php:62
+msgid "Please enter a valid CPF."
+msgstr "Oppgi et gyldig CPF."
+
+#: inc/cpf-cnpj.php:63
+msgid "Please enter a valid CPF (11 digits) or CNPJ (14 characters)."
+msgstr "Oppgi et gyldig CPF (11 sifre) eller CNPJ (14 tegn)."
+
+#: inc/cpf-cnpj.php:128
+msgid "Please enter a valid CPF or CNPJ."
+msgstr "Oppgi et gyldig CPF eller CNPJ."
+
+#. translators: 1: HTTP status code, 2: requested URL.
+#: inc/footer-fragment.php:95
+#, php-format
+msgid "Unexpected HTTP status %1$d while fetching %2$s."
+msgstr "Uventet HTTP-status %1$d ved henting av %2$s."
+
+#: inc/footer-fragment.php:182
+msgid "A static site origin is required to synchronize fragments."
+msgstr ""
+"Opprinnelsen til det statiske nettstedet kreves for å synkronisere "
+"fragmentene."
+
+#: inc/footer-fragment.php:231
+msgid "Fragment HTML is missing the expected CSS/JS references."
+msgstr "HTML-fragmentet mangler forventede CSS/JS-referanser."
+
+#. translators: %s: fragment type.
+#: inc/footer-fragment.php:363
+#, php-format
+msgid "Unable to create local storage for the %s fragment."
+msgstr "Kan ikke opprette lokal lagring for fragmentet %s."
+
+#. translators: %s: current language name.
+#: inc/footer-fragment.php:632
+#, php-format
+msgid "Current language: %s"
+msgstr "Gjeldende språk: %s"
+
+#: inc/github-site-webhook.php:36
+msgid "Site fragment integration"
+msgstr "Integrasjon av nettstedsfragmenter"
+
+#. translators: %s: REST webhook endpoint URL.
+#: inc/github-site-webhook.php:40
+#, php-format
+msgid ""
+"Sync shared header and footer fragments after the GitHub production deploy "
+"finishes. Configure the repository webhook to post to %s using the "
+"workflow_run event."
+msgstr ""
+"Synkroniser delte topp- og bunntekstfragmenter etter at GitHub-"
+"produksjonsutrullingen er ferdig. Konfigurer repositoriets webhook til å "
+"sende til %s med hendelsen workflow_run."
+
+#: inc/github-site-webhook.php:58
+msgid "GitHub webhook secret"
+msgstr "Hemmelighet for GitHub-webhook"
+
+#: inc/github-site-webhook.php:61
+msgid ""
+"Use the same shared secret in the GitHub repository webhook and in this "
+"theme setting."
+msgstr ""
+"Bruk den samme delte hemmeligheten i GitHub-repositoriets webhook og denne "
+"temainnstillingen."
+
+#: inc/github-site-webhook.php:77
+msgid "Static site origin"
+msgstr "Opprinnelse for statisk nettsted"
+
+#: inc/github-site-webhook.php:80
+msgid ""
+"Production URL used to fetch /fragments/header and /fragments/footer after a"
+" successful deploy."
+msgstr ""
+"Produksjons-URL for å hente /fragments/header og /fragments/footer etter "
+"vellykket utrulling."
+
+#: inc/github-site-webhook.php:96
+msgid "GitHub repository"
+msgstr "GitHub-repositorium"
+
+#: inc/github-site-webhook.php:99
+msgid "Expected repository full name for incoming workflow_run deliveries."
+msgstr ""
+"Forventet fullt repositorienavn for innkommende workflow_run-leveranser."
+
+#: inc/github-site-webhook.php:115
+msgid "Monitored workflow name"
+msgstr "Navn på overvåket arbeidsflyt"
+
+#: inc/github-site-webhook.php:118
+msgid ""
+"Exact GitHub Actions workflow name that represents the production deploy."
+msgstr ""
+"Nøyaktig navn på GitHub Actions-arbeidsflyten for produksjonsutrullingen."
+
+#: inc/github-site-webhook.php:134
+msgid "Monitored branch name"
+msgstr "Navn på overvåket gren"
+
+#: inc/github-site-webhook.php:137
+msgid ""
+"Expected branch name for the monitored workflow (e.g. gh-pages for pages "
+"build and deployment)."
+msgstr ""
+"Forventet grennavn for overvåket arbeidsflyt (f.eks. gh-pages for bygging og"
+" utrulling av sider)."
+
+#: inc/github-site-webhook.php:346
+msgid "The GitHub webhook secret is not configured."
+msgstr "Hemmeligheten for GitHub-webhook er ikke konfigurert."
+
+#: inc/github-site-webhook.php:355
+msgid "The webhook request does not look like a GitHub delivery."
+msgstr "Webhook-forespørselen ser ikke ut til å komme fra GitHub."
+
+#: inc/github-site-webhook.php:365
+msgid "Invalid GitHub webhook signature."
+msgstr "Ugyldig signatur for GitHub-webhook."
+
+#: inc/github-site-webhook.php:393
+msgid "The GitHub webhook payload must be valid JSON."
+msgstr "Nyttelasten til GitHub-webhook må være gyldig JSON."
+
+#: inc/product.php:36
+msgid "Term length"
+msgstr "Abonnementsperiode"
+
+#: inc/product.php:37
+msgid "Available features"
+msgstr "Tilgjengelige funksjoner"
+
+#: inc/product.php:38
+msgid "Storage"
+msgstr "Lagringsplass"
+
+#: inc/product.php:39
+msgid "Monthly"
+msgstr "Månedlig"
+
+#: inc/product.php:40
+msgid "Yearly"
+msgstr "Årlig"
+
+#: inc/product.php:41
+msgid "Forms"
+msgstr "Skjemaer"
+
+#: inc/product.php:42
+msgid "Calendar"
+msgstr "Kalender"
+
+#: inc/product.php:43
+msgid "Task Manager"
+msgstr "Oppgavebehandling"
+
+#: inc/product.php:44
+msgid "Document editor"
+msgstr "Dokumentredigering"
+
+#: inc/product.php:45
+msgid "Video conference"
+msgstr "Videokonferanse"
+
+#: inc/product.php:46
+msgid "Support/Consultancy"
+msgstr "Kundestøtte og rådgivning"
+
+#: inc/product.php:47
+msgid "Custom domain"
+msgstr "Egendefinert domene"
+
+#: inc/product.php:48
+msgid "Custom logo"
+msgstr "Egendefinert logo"
+
+#: inc/product.php:49
+msgid "Custom colors"
+msgstr "Egendefinerte farger"
+
+#: inc/product.php:50
+msgid "Sign up now"
+msgstr "Abonner nå"
+
+#: inc/product.php:85
+msgid "Related products"
+msgstr "Relaterte produkter"
+
+#: inc/registration.php:45
+msgid "You must accept the terms to create your workspace."
+msgstr "Du må godta vilkårene for å opprette arbeidsområdet ditt."
+
+#: patterns/banner-hero.php:3
+msgctxt "Pattern title"
+msgid "Hero"
+msgstr "Hovedbanner"
+
+#: patterns/banner-hero.php:7
+msgctxt "Pattern description"
+msgid "A hero section with a title, a paragraph, a CTA button, and an image."
+msgstr "En hovedseksjon med tittel, avsnitt, handlingsknapp og bilde."
+
+#: patterns/banner-hero.php:18
+msgctxt "Heading of the hero section"
+msgid "A commitment to innovation and sustainability"
+msgstr "Med forpliktelse om innovasjon og bærekraft."
+
+#: patterns/banner-hero.php:26
+msgctxt "Content of the hero section"
+msgid ""
+"Études is a pioneering firm that seamlessly merges creativity and "
+"functionality to redefine architectural excellence."
+msgstr ""
+"Études er et banebrytende firma som forener kreativitet og funksjonalitet "
+"for å redefinere arkitektonisk kvalitet."
+
+#: patterns/banner-hero.php:37
+msgctxt "Button text of the hero section"
+msgid "About us"
+msgstr "Om oss"
+
+#: patterns/banner-hero.php:52
+msgid "Building exterior in Toronto, Canada"
+msgstr "Bygningsfasade i Toronto, Canada"
+
+#: patterns/banner-project-description.php:3
+msgctxt "Pattern title"
+msgid "Project description"
+msgstr "Prosjektbeskrivelse"
+
+#: patterns/banner-project-description.php:7
+msgctxt "Pattern description"
+msgid "Project description section with title, paragraph, and an image."
+msgstr "Prosjektbeskrivelse med tittel, avsnitt og bilde."
+
+#: patterns/banner-project-description.php:17
+msgctxt "Sample title for a project or post"
+msgid "Art Gallery — Overview"
+msgstr "Kunstgalleri - oversikt"
+
+#: patterns/banner-project-description.php:26
+msgctxt "Sample descriptive text for a project or post."
+msgid ""
+"This transformative project seeks to enhance the gallery's infrastructure, "
+"accessibility, and exhibition spaces while preserving its rich cultural "
+"heritage."
+msgstr ""
+"Dette omformende prosjektet tar sikte på å forbedre galleriets "
+"infrastruktur, tilgjengelighet og utstillingslokaler samtidig som den rike "
+"kulturarven bevares."
+
+#: patterns/banner-project-description.php:41
+msgid "Hyatt Regency San Francisco, San Francisco, United States"
+msgstr "Hyatt Regency San Francisco, San Francisco, USA"
+
+#: patterns/cta-content-image-on-right.php:3
+msgctxt "Pattern title"
+msgid "Call to action with image on right"
+msgstr "Handlingsoppfordring med bilde til høyre"
+
+#: patterns/cta-content-image-on-right.php:7
+msgctxt "Pattern description"
+msgid ""
+"A title, paragraph, two CTA buttons, and an image for a general CTA section."
+msgstr ""
+"En generell handlingsseksjon med tittel, avsnitt, to handlingsknapper og "
+"bilde."
+
+#: patterns/cta-content-image-on-right.php:18
+msgctxt "Sample heading"
+msgid "Enhance your architectural journey with the Études Architect app."
+msgstr "Gjør arkitekturreisen din bedre med appen Études Architect."
+
+#: patterns/cta-content-image-on-right.php:24
+#: patterns/text-alternating-images.php:44
+msgctxt "Sample list item"
+msgid "Collaborate with fellow architects."
+msgstr "Samarbeid med arkitektkolleger."
+
+#: patterns/cta-content-image-on-right.php:28
+#: patterns/text-alternating-images.php:48
+msgctxt "Sample list item"
+msgid "Showcase your projects."
+msgstr "Vis frem dine prosjekter"
+
+#: patterns/cta-content-image-on-right.php:32
+#: patterns/text-alternating-images.php:52
+msgctxt "Sample list item"
+msgid "Experience the world of architecture."
+msgstr "Opplev arkitekturens verden"
+
+#: patterns/cta-content-image-on-right.php:41
+msgctxt "Button text of this section"
+msgid "Download app"
+msgstr "Last ned appen"
+
+#: patterns/cta-content-image-on-right.php:47
+msgctxt "Button text of this section"
+msgid "How it works"
+msgstr "Hvordan det virker"
+
+#: patterns/cta-content-image-on-right.php:59
+#: patterns/cta-services-image-left.php:19
+msgid "White abstract geometric artwork from Dresden, Germany"
+msgstr "Hvit abstrakte geometrisk kunstverk fra Dresden, Tyskland"
+
+#: patterns/cta-services-image-left.php:3
+msgctxt "Pattern title"
+msgid "Services call to action with image on left"
+msgstr "Handlingsoppfordring for tjenester, ned bilde til venstre"
+
+#: patterns/cta-services-image-left.php:7
+msgctxt "Pattern description"
+msgid "An image, title, paragraph and a CTA button to describe services."
+msgstr ""
+"Et bilde, en tittel, et avsnitt og en handlingsknapp som beskriver "
+"tjenester."
+
+#: patterns/cta-services-image-left.php:28
+msgctxt "Sample heading of the services pattern"
+msgid "Guiding your business through the project"
+msgstr "Veileder din virksomhet gjennom prosjektet"
+
+#: patterns/cta-services-image-left.php:32
+msgctxt "Sample description of the services pattern"
+msgid ""
+"Experience the fusion of imagination and expertise with Études—the catalyst "
+"for architectural transformations that enrich the world around us."
+msgstr ""
+"Opplev møtet mellom fantasi og ekspertise med Études – drivkraften bak "
+"arkitektoniske endringer som beriker verden rundt oss."
+
+#: patterns/cta-services-image-left.php:39
+msgctxt "Sample button text to view the services"
+msgid "Our services"
+msgstr "Våre tjenester"
+
+#: patterns/cta-subscribe-centered.php:3
+msgctxt "Pattern title"
+msgid "Centered call to action"
+msgstr "Midtstilt handlingsoppfordring"
+
+#: patterns/cta-subscribe-centered.php:7
+msgctxt "Pattern description"
+msgid "Subscribers CTA section with a title, a paragraph and a CTA button."
+msgstr "En abonnementsseksjon med tittel, avsnitt og handlingsknapp."
+
+#: patterns/cta-subscribe-centered.php:20
+msgctxt "Sample text for Subscriber Heading with numbers"
+msgid "Join 900+ subscribers"
+msgstr "Bli med blant 900+ abonnenter"
+
+#: patterns/cta-subscribe-centered.php:24
+msgctxt "Sample text for Subscriber Description"
+msgid "Stay in the loop with everything you need to know."
+msgstr "Forbli i kretsen med alt du trenger vite."
+
+#: patterns/cta-subscribe-centered.php:31
+msgctxt "Sample text for Sign Up Button"
+msgid "Sign up"
+msgstr "Registrer"
+
+#: patterns/gallery-full-screen-image.php:3
+msgctxt "Pattern title"
+msgid "Full screen image"
+msgstr "Helskjermsbilde"
+
+#: patterns/gallery-full-screen-image.php:6
+msgctxt "Pattern description"
+msgid "A cover image section that covers the entire width."
+msgstr "En seksjon med et omslagsbilde i full bredde."
+
+#: patterns/gallery-offset-images-grid-4-col.php:3
+msgctxt "Pattern title"
+msgid "Offset gallery, 4 columns"
+msgstr "Forskjøvet galleri, 4 kolonner"
+
+#: patterns/gallery-offset-images-grid-4-col.php:8
+msgctxt "Pattern description"
+msgid "A gallery section with 4 columns and offset images."
+msgstr "En galleriseksjon med fire kolonner og forskjøvede bilder."
+
+#: patterns/gallery-project-layout.php:3
+msgctxt "Pattern title"
+msgid "Project layout"
+msgstr "Prosjektoppsett"
+
+#: patterns/gallery-project-layout.php:7
+msgctxt "Pattern description"
+msgid "A gallery section with a project layout with 2 images."
+msgstr "En galleriseksjon med prosjektoppsett og to bilder."
+
+#: patterns/gallery-project-layout.php:21
+msgid ""
+"An empty staircase under an angular roof in Darling Harbour, Sydney, "
+"Australia"
+msgstr ""
+"En tom trapp under et vinklet tak i Darling Harbour, Sydney, Australia"
+
+#: patterns/gallery-project-layout.php:26
+msgctxt "Sample text for the feature area"
+msgid ""
+"1. Through Études, we aspire to redefine architectural boundaries and usher "
+"in a new era of design excellence that leaves an indelible mark on the built"
+" environment."
+msgstr ""
+"1. Gjennom Études ønsker vi å redefinere arkitekturens grenser og innlede en"
+" ny æra med designkvalitet som setter et varig preg på det bygde miljøet."
+
+#: patterns/gallery-project-layout.php:38
+msgctxt "Sample text for the feature area"
+msgid ""
+"Our comprehensive suite of professional services caters to a diverse "
+"clientele, ranging from homeowners to commercial developers. With a "
+"commitment to innovation and sustainability, Études is the bridge that "
+"transforms architectural dreams into remarkable built realities."
+msgstr ""
+"Vårt omfattende tilbud av profesjonelle tjenester dekker en variert "
+"kundekrets, fra boligeiere til næringsutviklere. Med et engasjement for "
+"innovasjon og bærekraft gjør Études arkitektoniske drømmer til virkelighet."
+
+#: patterns/gallery-project-layout.php:49
+msgctxt "Sample text for the feature area"
+msgid ""
+"2. Case studies that celebrate the artistry can fuel curiosity and ignite "
+"inspiration."
+msgstr ""
+"2. Studier av tilfeller som bejubler artisteri kan drive nysgjerrighet og "
+"tenne inspirasjon."
+
+#: patterns/gallery-project-layout.php:54
+msgid "Art Gallery of Ontario, Toronto, Canada"
+msgstr "Ontario Kunstgalleri, Toronto, Canada"
+
+#: patterns/hidden-404.php:3
+msgctxt "Pattern title"
+msgid "404"
+msgstr "404"
+
+#: patterns/hidden-404.php:10
+msgctxt "Heading for a webpage that is not found"
+msgid "Page Not Found"
+msgstr "Side ikke funnet"
+
+#: patterns/hidden-404.php:13
+msgctxt "Message to convey that a webpage could not be found"
+msgid ""
+"The page you are looking for does not exist, or it has been moved. Please "
+"try searching using the form below."
+msgstr ""
+"Siden du ser etetr finnes ikke eller er fjernet. Prøv å søke med skjemaet "
+"nedenfor."
+
+#: patterns/hidden-comments.php:3
+msgctxt "Pattern title"
+msgid "Comments"
+msgstr "Kommentarer"
+
+#: patterns/hidden-comments.php:12
+msgid "Comments"
+msgstr "Kommentarer"
+
+#: patterns/hidden-no-results.php:3
+msgctxt "Pattern title"
+msgid "No results"
+msgstr "Ingen resultater"
+
+#: patterns/hidden-no-results.php:9
+msgctxt "Message explaining that there are no results returned from a search"
+msgid "No posts were found."
+msgstr "Ingen innlegg ble funnet."
+
+#: patterns/hidden-post-navigation.php:3
+msgctxt "Pattern title"
+msgid "Post navigation"
+msgstr "Innleggsnavigasjon"
+
+#: patterns/hidden-post-navigation.php:9
+#: patterns/hidden-post-navigation.php:10
+msgid "Posts"
+msgstr "Innlegg"
+
+#: patterns/hidden-post-navigation.php:11
+msgctxt ""
+"Label before the title of the previous post. There is a space after the "
+"colon."
+msgid "Previous: "
+msgstr "Forrige: "
+
+#: patterns/hidden-post-navigation.php:12
+msgctxt ""
+"Label before the title of the next post. There is a space after the colon."
+msgid "Next: "
+msgstr "Neste: "
+
+#: patterns/hidden-search.php:3
+msgctxt "Pattern title"
+msgid "Search"
+msgstr "Søk"
+
+#: patterns/hidden-search.php:9
+msgctxt "search form label"
+msgid "Search"
+msgstr "Søk"
+
+#: patterns/hidden-search.php:9
+msgctxt "search button text"
+msgid "Search"
+msgstr "Søk"
+
+#: patterns/posts-1-col.php:3
+msgctxt "Pattern title"
+msgid "List of posts, 1 column"
+msgstr "Liste over innlegg, 1 kolonne"
+
+#: patterns/posts-1-col.php:7
+msgctxt "Pattern description"
+msgid "A list of posts, 1 column."
+msgstr "En liste over innlegg, 1 kolonne"
+
+#: patterns/posts-3-col.php:3
+msgctxt "Pattern title"
+msgid "List of posts, 3 columns"
+msgstr "Liste over innlegg, 3 kolonner"
+
+#: patterns/posts-3-col.php:7
+msgctxt "Pattern description"
+msgid "A list of posts, 3 columns."
+msgstr "En liste over innlegg, 3 kolonner"
+
+#: patterns/posts-images-only-3-col.php:3
+msgctxt "Pattern title"
+msgid "Posts with featured images only, 3 columns"
+msgstr "Innlegg bare med fremhevede bilder, 3 kolonner"
+
+#: patterns/posts-images-only-3-col.php:7
+msgctxt "Pattern description"
+msgid "A list of posts with featured images only, 3 columns."
+msgstr "En liste med innlegg med kun fremhevede bilder, i tre kolonner."
+
+#: patterns/posts-images-only-offset-4-col.php:3
+msgctxt "Pattern title"
+msgid "Offset posts with featured images only, 4 columns"
+msgstr "Forskjøvede innlegg med bare fremhevede bilder, 4 kolonner"
+
+#: patterns/posts-images-only-offset-4-col.php:6
+msgctxt "Pattern description"
+msgid "A list of posts with featured images only, 4 columns."
+msgstr "En liste med innlegg med kun fremhevede bilder, i fire kolonner."
+
+#: patterns/posts-list.php:3
+msgctxt "Pattern title"
+msgid "List of posts without images, 1 column"
+msgstr "Liste over innlegg med bilder, 1 kolonne"
+
+#: patterns/posts-list.php:7
+msgctxt "Pattern description"
+msgid "A list of posts without images, 1 column."
+msgstr "Enliste over innlegg uten bilder, 1 kolonne"
+
+#: patterns/posts-list.php:14
+msgid "Watch, Read, Listen"
+msgstr "Se, les, lytt"
+
+#: patterns/related-products.php:3
+msgctxt "Pattern title"
+msgid "Related products"
+msgstr "Relaterte produkter"
+
+#: patterns/saas-onboarding.php:3
+msgctxt "Pattern title"
+msgid "SaaS onboarding"
+msgstr "Kom i gang med SaaS"
+
+#: patterns/saas-onboarding.php:12
+msgid "How your LibreSign workspace works"
+msgstr "Slik fungerer LibreSign-arbeidsområdet ditt"
+
+#: patterns/saas-onboarding.php:20
+msgid "1. Choose a plan"
+msgstr "1. Velg et abonnement"
+
+#: patterns/saas-onboarding.php:24
+msgid "Pick the plan that fits your team."
+msgstr "Velg abonnementet som passer teamet ditt."
+
+#: patterns/saas-onboarding.php:32
+msgid "2. Create your workspace"
+msgstr "2. Opprett arbeidsområdet ditt"
+
+#: patterns/saas-onboarding.php:36
+msgid "Set your email and password and complete the payment."
+msgstr "Oppgi e-post og passord, og fullfør betalingen."
+
+#: patterns/saas-onboarding.php:44
+msgid "3. Start signing"
+msgstr "3. Begynn å signere"
+
+#: patterns/saas-onboarding.php:48
+msgid "Sign in to LibreSign with the same email and password."
+msgstr "Logg inn på LibreSign med samme e-post og passord."
+
+#: patterns/team-4-col.php:3
+msgctxt "Pattern title"
+msgid "Team members, 4 columns"
+msgstr "Gruppemedlemmer, 4 kolonner"
+
+#: patterns/team-4-col.php:7
+msgctxt "Pattern description"
+msgid ""
+"A team section, with a heading, a paragraph, and 4 columns for team members."
+msgstr ""
+"En teamseksjon med overskrift, avsnitt og fire kolonner for teammedlemmer."
+
+#: patterns/team-4-col.php:11
+msgctxt "Name of team pattern"
+msgid "Team members"
+msgstr "Gruppemedlemmer"
+
+#: patterns/team-4-col.php:16
+msgctxt "Sample heading for the team pattern"
+msgid "Meet our team"
+msgstr "Møt gruppen"
+
+#: patterns/team-4-col.php:20
+msgctxt "Sample descriptive text of the team pattern"
+msgid ""
+"Our comprehensive suite of professionals caters to a diverse team, ranging "
+"from seasoned architects to renowned engineers."
+msgstr ""
+"Vårt brede fagmiljø omfatter alt fra erfarne arkitekter til anerkjente "
+"ingeniører."
+
+#: patterns/team-4-col.php:44
+msgctxt "Sample name of a team member"
+msgid "Francesca Piovani"
+msgstr "Francesca Piovani"
+
+#: patterns/team-4-col.php:49
+msgctxt "Sample role of a team member"
+msgid "Founder, CEO & Architect"
+msgstr "Grunnlegger, adm.dir og arkitekt"
+
+#: patterns/team-4-col.php:68
+msgctxt "Sample name of a team member"
+msgid "Rhye Moore"
+msgstr "Rhye Moore"
+
+#: patterns/team-4-col.php:73
+msgctxt "Sample role of a team member"
+msgid "Engineering Manager"
+msgstr "Konstruksjonssjef"
+
+#: patterns/team-4-col.php:92
+msgctxt "Sample name of a team member"
+msgid "Helga Steiner"
+msgstr "Helga Steiner"
+
+#: patterns/team-4-col.php:97
+msgctxt "Sample role of a team member"
+msgid "Architect"
+msgstr "Arkitekt"
+
+#: patterns/team-4-col.php:116
+msgctxt "Sample name of a team member"
+msgid "Ivan Lawrence"
+msgstr "Ivan Lawrence"
+
+#: patterns/team-4-col.php:121
+msgctxt "Sample role of a team member"
+msgid "Project Manager"
+msgstr "Prosjektleder"
+
+#: patterns/testimonial-centered.php:3
+msgctxt "Pattern title"
+msgid "Centered testimonial"
+msgstr "Midtstilt omtale"
+
+#: patterns/testimonial-centered.php:8
+msgctxt "Pattern description"
+msgid "A centered testimonial section with a avatar, name, and job title."
+msgstr "En midtstilt uttalelse med avatar, navn og stilling."
+
+#: patterns/testimonial-centered.php:12
+msgctxt "Name of testimonial pattern"
+msgid "Testimonial"
+msgstr "Omtale"
+
+#: patterns/testimonial-centered.php:18
+msgctxt "Testimonial Text or Review Text Got From the Person"
+msgid ""
+"“Études has saved us thousands of hours of work and has unlocked insights we"
+" never thought possible.”"
+msgstr ""
+"«Études har spart oss for tusenvis av arbeidstimer og gitt oss innsikt vi "
+"aldri trodde var mulig.»"
+
+#: patterns/testimonial-centered.php:26
+msgctxt "Name of testimonial citation group"
+msgid "Testimonial source"
+msgstr "Kilde til omtalen"
+
+#: patterns/testimonial-centered.php:35
+msgctxt "Name of Person Provided the Testimonial"
+msgid "Annie Steiner"
+msgstr "Annie Steiner"
+
+#: patterns/testimonial-centered.php:39
+msgctxt "Designation of Person Provided Testimonial"
+msgid "CEO, Greenprint"
+msgstr "Adm.dir, Greenprint"
+
+#: patterns/text-alternating-images.php:3
+msgctxt "Pattern title"
+msgid "Text with alternating images"
+msgstr "Tekst med alternerende bilder"
+
+#: patterns/text-alternating-images.php:7
+msgctxt "Pattern description"
+msgid ""
+"A text section, then a two column section with text in one and image in "
+"another."
+msgstr ""
+"En tekstseksjon etterfulgt av to kolonner, én med tekst og én med bilde."
+
+#: patterns/text-alternating-images.php:19
+msgctxt "Sample heading content"
+msgid "An array of resources"
+msgstr "En rekke ressurser"
+
+#: patterns/text-alternating-images.php:23
+msgctxt "Sample subheading content"
+msgid ""
+"Our comprehensive suite of professional services caters to a diverse "
+"clientele, ranging from homeowners to commercial developers."
+msgstr ""
+"Vårt omfattende tilbud av profesjonelle tjenester dekker en variert "
+"kundekrets, fra boligeiere til næringsutviklere."
+
+#: patterns/text-alternating-images.php:37
+msgctxt "Sample list heading"
+msgid "Études Architect App"
+msgstr "Études arkitekt-app"
+
+#: patterns/text-alternating-images.php:64
+msgid "Tourist taking photo of a building"
+msgstr "Turist som tar bilde av en bygning"
+
+#: patterns/text-alternating-images.php:82
+msgid "Windows of a building in Nuremberg, Germany"
+msgstr "Vinduer i en bygning i Nürnberg, Tyskland"
+
+#: patterns/text-alternating-images.php:91
+msgctxt "Sample heading"
+msgid "Études Newsletter"
+msgstr "Études nyhetsbrev"
+
+#: patterns/text-alternating-images.php:97
+msgctxt "Sample list item"
+msgid "A world of thought-provoking articles."
+msgstr "En verden av tankevekkende artikler."
+
+#: patterns/text-alternating-images.php:101
+msgctxt "Sample list item"
+msgid "Case studies that celebrate architecture."
+msgstr "Kasusstudier som fremhever arkitektur."
+
+#: patterns/text-alternating-images.php:105
+msgctxt "Sample list item"
+msgid "Exclusive access to design insights."
+msgstr "Eksklusiv tilgang til designinnsikt."
+
+#: patterns/text-centered-statement-small.php:3
+msgctxt "Pattern title"
+msgid "Centered statement, small"
+msgstr "Midstilt utsagn, liten"
+
+#: patterns/text-centered-statement-small.php:8
+msgctxt "Pattern description"
+msgid "A centered itallic text statement with compact padding."
+msgstr "En midtstilt uttalelse i kursiv med kompakt innvendig marg."
+
+#. Translators: About text placeholder
+#: patterns/text-centered-statement-small.php:22
+#, php-format
+msgid ""
+"I write about finance, management and economy, my book “%1$s” is out now."
+msgstr ""
+"Jeg skriver om finans, ledelse og økonomi. Boken min «%1$s» er ute nå."
+
+#. Translators: About link placeholder
+#: patterns/text-centered-statement-small.php:24
+msgid "Money Studies"
+msgstr "Pengestudier"
+
+#: patterns/text-centered-statement.php:3
+msgctxt "Pattern title"
+msgid "Centered statement"
+msgstr "Midtstilt utsagn"
+
+#: patterns/text-centered-statement.php:8
+msgctxt "Pattern description"
+msgid "A centered text statement with a large paddings."
+msgstr "En midtstilt tekstuttalelse med stor innvendig marg."
+
+#: patterns/text-centered-statement.php:21
+msgid ""
+"<em>Études</em> is not confined to the past—we are passionate about the "
+"cutting edge designs shaping our world today."
+msgstr ""
+"<em>Études</em> er ikke begrenset til fortiden – vi brenner for nyskapende "
+"design som former verden i dag."
+
+#: patterns/text-faq.php:3
+msgctxt "Pattern title"
+msgid "FAQ"
+msgstr "Vanlige spørsmål"
+
+#: patterns/text-faq.php:8
+msgctxt "Pattern description"
+msgid ""
+"A FAQ section with a large FAQ heading and list of toggle questions and "
+"answers."
+msgstr ""
+"En FAQ-seksjon med stor overskrift og en liste med spørsmål og svar som kan "
+"åpnes og lukkes."
+
+#: patterns/text-faq.php:12
+msgctxt "Name of the FAQ pattern"
+msgid "FAQs"
+msgstr "FAQer"
+
+#: patterns/text-faq.php:15
+msgctxt "Heading of the FAQs"
+msgid "FAQs"
+msgstr "FAQer"
+
+#: patterns/text-faq.php:24
+msgctxt "Question in the FAQ pattern"
+msgid "What is your process working in smaller projects?"
+msgstr "Hva er din fremgangsmåte ved arbeid i små prosjekter?"
+
+#: patterns/text-faq.php:27 patterns/text-faq.php:38 patterns/text-faq.php:49
+#: patterns/text-faq.php:60
+msgctxt "Answer in the FAQ pattern"
+msgid ""
+"Études offers comprehensive consulting, management, design, and research "
+"solutions. Our vision is to be at the forefront of architectural innovation,"
+" fostering a global community of architects and enthusiasts united by a "
+"passion for creating spaces. Every architectural endeavor is an opportunity "
+"to shape the future."
+msgstr ""
+"Études tilbyr omfattende løsninger innen rådgivning, ledelse, design og "
+"forskning. Vår visjon er å lede an i arkitektonisk innovasjon og fremme et "
+"globalt fellesskap av arkitekter og entusiaster som deler lidenskapen for å "
+"skape rom. Hvert arkitektonisk prosjekt er en mulighet til å forme "
+"fremtiden."
+
+#: patterns/text-faq.php:35
+msgctxt "Question in the FAQ pattern"
+msgid "Who is behind Études?"
+msgstr "Hvem står bak Études?"
+
+#: patterns/text-faq.php:46
+msgctxt "Question in the FAQ pattern"
+msgid "I'd like to get to meet fellow architects, how can I do that?"
+msgstr "Jeg vil gjerne møte arkitektkolleger, hvordan kan jeg det?"
+
+#: patterns/text-faq.php:57
+msgctxt "Question in the FAQ pattern"
+msgid "Can I apply to be a part of the team or work as a contractor?"
+msgstr "Kan jeg søke om å bli en del av gruppen eller arbeide som kontraktør?"
+
+#: patterns/text-feature-grid-3-col.php:3
+msgctxt "Pattern title"
+msgid "Feature grid, 3 columns"
+msgstr "Funksjonalitetsrutenett, 3 kolonner"
+
+#: patterns/text-feature-grid-3-col.php:7
+msgctxt "Pattern description"
+msgid "A feature grid of 2 rows and 3 columns with headings and text."
+msgstr ""
+"Et funksjonsrutenett med to rader og tre kolonner med overskrifter og tekst."
+
+#: patterns/text-feature-grid-3-col.php:16
+msgctxt "Heading of the features"
+msgid "A passion for creating spaces"
+msgstr "En lidenskap for å skape rom"
+
+#: patterns/text-feature-grid-3-col.php:24
+msgctxt "Sub-heading of the features"
+msgid ""
+"Our comprehensive suite of professional services caters to a diverse "
+"clientele, ranging from homeowners to commercial developers."
+msgstr ""
+"Vårt omfattende tilbud av profesjonelle tjenester dekker en variert "
+"kundekrets, fra boligeiere til næringsutviklere."
+
+#: patterns/text-feature-grid-3-col.php:39
+msgctxt "Sample feature heading"
+msgid "Renovation and restoration"
+msgstr "Renovering og restaurering"
+
+#: patterns/text-feature-grid-3-col.php:43
+#: patterns/text-feature-grid-3-col.php:55
+#: patterns/text-feature-grid-3-col.php:67
+#: patterns/text-feature-grid-3-col.php:88
+#: patterns/text-feature-grid-3-col.php:100
+msgctxt "Sample feature content"
+msgid ""
+"Experience the fusion of imagination and expertise with Études Architectural"
+" Solutions."
+msgstr ""
+"Opplev møtet mellom fantasi og ekspertise med Études Architectural "
+"Solutions."
+
+#: patterns/text-feature-grid-3-col.php:51
+msgctxt "Sample feature heading"
+msgid "Continuous Support"
+msgstr "Kontinuerlig kundestøtte"
+
+#: patterns/text-feature-grid-3-col.php:63
+msgctxt "Sample feature heading"
+msgid "App Access"
+msgstr "Tilgang med app"
+
+#: patterns/text-feature-grid-3-col.php:84
+msgctxt "Sample feature heading"
+msgid "Consulting"
+msgstr "Rådgivning"
+
+#: patterns/text-feature-grid-3-col.php:96
+msgctxt "Sample feature heading"
+msgid "Project Management"
+msgstr "Prosjektstyring"
+
+#: patterns/text-feature-grid-3-col.php:108
+msgctxt "Sample heading"
+msgid "Architectural Solutions"
+msgstr "Arkitektoniske løsninger"
+
+#: patterns/text-feature-grid-3-col.php:112
+msgctxt "Sample content"
+msgid ""
+"Experience the fusion of imagination and expertise with Études Architectural"
+" Solutions."
+msgstr ""
+"Opplev møtet mellom fantasi og ekspertise med Études Architectural "
+"Solutions."
+
+#: patterns/text-project-details.php:3
+msgctxt "Pattern title"
+msgid "Project details"
+msgstr "Prosjektdetaljer"
+
+#: patterns/text-project-details.php:7
+msgctxt "Pattern description"
+msgid "A text only section for project details."
+msgstr "En ren tekstseksjon for prosjektdetaljer."
+
+#: patterns/text-project-details.php:18
+msgctxt "Title text for the feature area"
+msgid "The revitalized art gallery is set to redefine cultural landscape."
+msgstr "Det fornyede kunstgalleriet vil redefinere kulturlandskapet."
+
+#: patterns/text-project-details.php:27
+msgctxt "Descriptive title for the feature area"
+msgid ""
+"With meticulous attention to detail and a commitment to excellence, we "
+"create spaces that inspire, elevate, and enrich the lives of those who "
+"inhabit them."
+msgstr ""
+"Med grundig oppmerksomhet på detaljer og et engasjement for kvalitet skaper "
+"vi rom som inspirerer, løfter og beriker livene til dem som bruker dem."
+
+#: patterns/text-project-details.php:35 patterns/text-project-details.php:43
+msgctxt "Descriptive text for the feature area"
+msgid ""
+"The revitalized Art Gallery is set to redefine the cultural landscape of "
+"Toronto, serving as a nexus of artistic expression, community engagement, "
+"and architectural marvel. The expansion and renovation project pay homage to"
+" the Art Gallery's rich history while embracing the future, ensuring that "
+"the gallery remains a beacon of inspiration."
+msgstr ""
+"Det fornyede kunstgalleriet vil redefinere Torontos kulturlandskap som et "
+"knutepunkt for kunstnerisk uttrykk, samfunnsengasjement og arkitektonisk "
+"prakt. Utvidelses- og renoveringsprosjektet hedrer galleriets rike historie "
+"samtidig som det omfavner fremtiden, slik at galleriet forblir en kilde til "
+"inspirasjon."
+
+#: patterns/text-title-left-image-right.php:3
+msgctxt "Pattern title"
+msgid "Title text and button on left with image on right"
+msgstr "Titteltekst og knapp med bilde til høyre"
+
+#: patterns/text-title-left-image-right.php:7
+msgctxt "Pattern description"
+msgid ""
+"A title, a paragraph and a CTA button on the left with an image on the "
+"right."
+msgstr ""
+"En tittel, et avsnitt og en handlingsknapp til venstre, med et bilde til "
+"høyre."
+
+#: patterns/text-title-left-image-right.php:21
+msgctxt "Headline for the About pattern"
+msgid ""
+"Études offers comprehensive consulting, management, design, and research "
+"solutions. Every architectural endeavor is an opportunity to shape the "
+"future."
+msgstr ""
+"Études tilbyr omfattende løsninger innen rådgivning, ledelse, design og "
+"forskning. Hvert arkitektonisk prosjekt er en mulighet til å forme "
+"fremtiden."
+
+#: patterns/text-title-left-image-right.php:28
+msgctxt "Description for the About pattern"
+msgid "Leaving an indelible mark on the landscape of tomorrow."
+msgstr "Etterlater et uutslettelig preg på morgendagens landskap."
+
+#: patterns/text-title-left-image-right.php:35
+msgctxt "Call to Action button text"
+msgid "About us"
+msgstr "Om oss"
+
+#: patterns/text-title-left-image-right.php:51
+msgid "A ramp along a curved wall in the Kiasma Museu, Helsinki, Finland"
+msgstr "En rampe langs en buet vegg i Kiasma Museum, Helsingfors, Finland"
+
+#: woocommerce/myaccount/form-login.php:91
+msgid "Create your workspace"
+msgstr "Opprett arbeidsområdet ditt"
+
+#: woocommerce/myaccount/form-login.php:100
+msgid "Set the email and password of your workspace to continue to checkout."
+msgstr ""
+"Angi e-post og passord for arbeidsområdet ditt for å fortsette til kassen."
+
+#: woocommerce/myaccount/form-login.php:102
+msgid "Set the email of your workspace to continue to checkout."
+msgstr ""
+"Angi e-postadressen for arbeidsområdet ditt for å fortsette til kassen."
+
+#. translators: %s: URL of the terms and privacy policy page
+#: woocommerce/myaccount/form-login.php:154
+#, php-format
+msgid ""
+"I have read and agree to the <a href=\"%s\" target=\"_blank\" rel=\"noopener"
+" noreferrer\">Terms of Use and Privacy Policy of LibreSign</a>, including "
+"the processing of data for service operation."
+msgstr ""
+"Jeg har lest og godtar <a href=\"%s\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">LibreSigns bruksvilkår og personvernerklæring</a>, inkludert "
+"behandling av data for drift av tjenesten."
+
+#: woocommerce/myaccount/form-login.php:168
+msgid "Continue to checkout"
+msgstr "Fortsett til kassen"
+
+#: woocommerce/myaccount/form-login.php:177
+msgid "New to LibreSign?"
+msgstr "Ny hos LibreSign?"
+
+#: woocommerce/myaccount/form-login.php:180
+msgid ""
+"Your workspace is created together with your subscription. Choose a plan to "
+"get started."
+msgstr ""
+"Arbeidsområdet ditt opprettes sammen med abonnementet ditt. Velg et "
+"abonnement for å komme i gang."
+
+#: woocommerce/myaccount/form-login.php:182
+msgid "Choose a plan"
+msgstr "Velg et abonnement"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page No Title"
+msgstr "Side ingen tittel"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page with Sidebar"
+msgstr "Side med sidestolpe"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page with Wide Image"
+msgstr "Side med bredt bilde"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Single with Sidebar"
+msgstr "Enkel med sidestolpe"
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and white"
+msgstr "Svart og hvit"
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and sandstone"
+msgstr "Svart og sandstein"
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and rust"
+msgstr "Svaer og rust"
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and sage"
+msgstr "Svart og salvie"
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and pastel blue"
+msgstr "Svart og pastellblå"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft beige to white"
+msgstr "Vertikal myk beige til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft sandstone to white"
+msgstr "Vertikalt myk sandstein til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft rust to white"
+msgstr "Vertikal myk rustrød til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft sage to white"
+msgstr "Vertikal myk salvie til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft mint to white"
+msgstr "Vertikal myk mint til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft pewter to white"
+msgstr "Vertikal myk tinn til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard beige to white"
+msgstr "Vertikal hard beige til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard sandstone to white"
+msgstr "Vertikalt hardt sandstein til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard rust to white"
+msgstr "Vertikal hard rustrød til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard sage to white"
+msgstr "Vertikal hard salvie til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard mint to white"
+msgstr "Vertikal mint til hvit"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard pewter to white"
+msgstr "Vertikalt hardt tinn til hvit"
+
+#: theme.json styles/ember.json styles/fossil.json styles/ice.json
+#: styles/maelstrom.json styles/mint.json styles/onyx.json styles/rust.json
+msgctxt "Color name"
+msgid "Base"
+msgstr "Base"
+
+#: theme.json styles/ember.json styles/fossil.json styles/ice.json
+#: styles/maelstrom.json styles/mint.json styles/onyx.json
+msgctxt "Color name"
+msgid "Base / Two"
+msgstr "Base / to"
+
+#: theme.json styles/ember.json styles/fossil.json styles/ice.json
+#: styles/maelstrom.json styles/mint.json styles/onyx.json styles/rust.json
+msgctxt "Color name"
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: theme.json styles/fossil.json styles/ice.json styles/mint.json
+#: styles/onyx.json
+msgctxt "Color name"
+msgid "Contrast / Two"
+msgstr "Kontrast / to"
+
+#: theme.json styles/fossil.json styles/ice.json styles/mint.json
+#: styles/onyx.json
+msgctxt "Color name"
+msgid "Contrast / Three"
+msgstr "Kontrast / tre"
+
+#: theme.json styles/onyx.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr "Aksent"
+
+#: theme.json styles/onyx.json
+msgctxt "Color name"
+msgid "Accent / Two"
+msgstr "Aksent / to"
+
+#: theme.json styles/onyx.json
+msgctxt "Color name"
+msgid "Accent / Three"
+msgstr "Aksent / tre"
+
+#: theme.json styles/onyx.json
+msgctxt "Color name"
+msgid "Accent / Four"
+msgstr "Aksent / fire"
+
+#: theme.json styles/onyx.json
+msgctxt "Color name"
+msgid "Accent / Five"
+msgstr "Aksent / fem"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand 1"
+msgstr "Merke 1"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand 2"
+msgstr "Merke 2"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand 3"
+msgstr "Merke 3"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "1"
+msgstr "1"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2"
+msgstr "2"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3"
+msgstr "3"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "4"
+msgstr "4"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "5"
+msgstr "5"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "6"
+msgstr "6"
+
+#: theme.json styles/fossil.json styles/ice.json
+msgctxt "Font family name"
+msgid "Inter"
+msgstr "Inter"
+
+#: theme.json styles/ember.json styles/fossil.json styles/ice.json
+#: styles/maelstrom.json styles/mint.json
+msgctxt "Font family name"
+msgid "System Sans-serif"
+msgstr "System Sans-serif"
+
+#: theme.json styles/ember.json styles/fossil.json styles/ice.json
+#: styles/maelstrom.json styles/mint.json
+msgctxt "Font family name"
+msgid "System Serif"
+msgstr "System Serif"
+
+#: theme.json styles/fossil.json styles/ice.json styles/maelstrom.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Liten"
+
+#: theme.json styles/fossil.json styles/ice.json styles/maelstrom.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Middels"
+
+#: theme.json styles/fossil.json styles/ice.json styles/maelstrom.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Stor"
+
+#: theme.json styles/fossil.json styles/ice.json styles/maelstrom.json
+msgctxt "Font size name"
+msgid "Extra Large"
+msgstr "Ekstra stor"
+
+#: theme.json styles/fossil.json styles/ice.json styles/maelstrom.json
+msgctxt "Font size name"
+msgid "Extra Extra Large"
+msgstr "Ekstra ekstra stor"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Sidetopp"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Sidebunn"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Sidebar"
+msgstr "Sidestolpe"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Post Meta"
+msgstr "Innleggsmeta"
+
+#: styles/ember.json
+msgctxt "Style variation name"
+msgid "Ember"
+msgstr "Ember"
+
+#: styles/ember.json
+msgctxt "Duotone name"
+msgid "Orange and white"
+msgstr "Oransje og hvit"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical linen to beige"
+msgstr "Vertikal lin til beige"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical taupe to beige"
+msgstr "Vertikal taupebrun til beige"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical sable to beige"
+msgstr "Vertikal sobel til beige"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical ebony to beige"
+msgstr "Vertikal ibenholt til beige"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical ebony to sable"
+msgstr "Vertikal ibenholt ril soble"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard beige to linen"
+msgstr "Vertikal hard beige til lin"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard taupe to beige"
+msgstr "Vertikal hard taupebrun til beige"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard sable to beige"
+msgstr "Vertikal hard sobel til beige"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard ebony to beige"
+msgstr "Vertikal hard ibenholt til beige"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard sable to taupe"
+msgstr "Vertikal hard sobel til taupebrun"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard ebony to sable"
+msgstr "Vertikal hard ibenholt til sobel"
+
+#: styles/ember.json styles/maelstrom.json
+msgctxt "Color name"
+msgid "Contrast / 2"
+msgstr "Kontrast / 2"
+
+#: styles/ember.json styles/mint.json
+msgctxt "Font family name"
+msgid "Instrument Sans"
+msgstr "Instrument Sans"
+
+#: styles/ember.json styles/ice.json styles/maelstrom.json styles/mint.json
+msgctxt "Font family name"
+msgid "Jost"
+msgstr "Jost"
+
+#: styles/fossil.json
+msgctxt "Style variation name"
+msgid "Fossil"
+msgstr "Fossil"
+
+#: styles/fossil.json styles/maelstrom.json
+msgctxt "Font family name"
+msgid "Cardo"
+msgstr "Cardo"
+
+#: styles/ice.json
+msgctxt "Style variation name"
+msgid "Ice"
+msgstr "Is"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical azure to ice"
+msgstr "Vertikal asurblå ril ks"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical slate to ice"
+msgstr "Vertikal skifergrå til is"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical ocean to ice"
+msgstr "Vertkalt hardt hav til is"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical ink to ice"
+msgstr "Vertikalt hardt blekk til is"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical ocean to slate"
+msgstr "Vertikalt hav til skifergrå"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical ink to ocean"
+msgstr "Vertikalt blekk til hav"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard ice to azure"
+msgstr "Vertikal hard is til asurblå"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard slate to ice"
+msgstr "Vertikal hard skifer til is"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard ocean to ice"
+msgstr "Vertkalt hardt hav til is"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard ink to ice"
+msgstr "Vertikalt hardt blekk til is"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard ocean to slate"
+msgstr "Vertikalt hav til skifergrå"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard ink to ocean"
+msgstr "Vertikal hard blekk til hav"
+
+#: styles/maelstrom.json
+msgctxt "Style variation name"
+msgid "Maelstrom"
+msgstr "Malstrøm"
+
+#: styles/maelstrom.json
+msgctxt "Color name"
+msgid "Contrast / 3"
+msgstr "Kontrast / 3"
+
+#: styles/mint.json
+msgctxt "Style variation name"
+msgid "Mint"
+msgstr "Mint"
+
+#: styles/onyx.json
+msgctxt "Style variation name"
+msgid "Onyx"
+msgstr "Onyks"
+
+#: styles/onyx.json
+msgctxt "Duotone name"
+msgid "Dark gray and white"
+msgstr "Mørk grå og hvit"
+
+#: styles/onyx.json
+msgctxt "Duotone name"
+msgid "Dark gray and walnut"
+msgstr "Mørk grå og valnøtt"
+
+#: styles/onyx.json
+msgctxt "Duotone name"
+msgid "Dark gray and cinnamon"
+msgstr "Mørk grå og kanel"
+
+#: styles/onyx.json
+msgctxt "Duotone name"
+msgid "Dark gray and olive"
+msgstr "Mørk grå og oliven"
+
+#: styles/onyx.json
+msgctxt "Duotone name"
+msgid "Dark gray and steel"
+msgstr "Vertikal grå og stål"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft driftwood to dark gray"
+msgstr "Vertikal myk drivved til mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft walnut to dark gray"
+msgstr "Vertikal myk valnøtt til mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft cinnamon to dark gray"
+msgstr "Vertikal myk kanel til mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft olive to dark gray"
+msgstr "Vertikal myk oliven til mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft steel to dark gray"
+msgstr "Vertikal myk stål til mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft pewter to dark gray"
+msgstr "Vertikal myk tinn til mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard beige to dark gray"
+msgstr "Vertikal hard beige til mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard walnut to dark gray"
+msgstr "Vertikal hard valnøtt til mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard cinnamon to dark gray"
+msgstr "Vertikal hard kanel til mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard olive to dark gray"
+msgstr "Vertikal hard oliven ril mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard steel to dark gray"
+msgstr "Vertikal hard stål til mørk grå"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard pewter to dark gray"
+msgstr "Vertikal myk tinn til mørk grå"
+
+#: styles/rust.json
+msgctxt "Style variation name"
+msgid "Rust"
+msgstr "Rustrød"
+
+#: styles/rust.json
+msgctxt "Duotone name"
+msgid "Dark rust to beige"
+msgstr "Mørk rustrød til beige"
+
+#: styles/rust.json
+msgctxt "Gradient name"
+msgid "Vertical transparent rust to beige"
+msgstr "Vertikal transparent rustrød til beige"
+
+#: styles/rust.json
+msgctxt "Gradient name"
+msgid "Vertical hard transparent rust to beige"
+msgstr "Vertikal hard transparent rustrød til beige"
+
+#: styles/rust.json
+msgctxt "Gradient name"
+msgid "Vertical rust to beige"
+msgstr "Vertikal rustrød til beige"
+
+#: styles/rust.json
+msgctxt "Gradient name"
+msgid "Vertical hard rust to beige"
+msgstr "Verikal hard rustrød til beige"
+
+#: styles/rust.json
+msgctxt "Color name"
+msgid "Base / 2"
+msgstr "Base / 2"
