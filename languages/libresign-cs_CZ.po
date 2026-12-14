@@ -273,230 +273,230 @@ msgstr "Vlastní barvy"
 msgid "Sign up now"
 msgstr "Předplatit nyní"
 
-#: inc/product.php:85
+#: inc/product.php:89
 msgid "Related products"
 msgstr "Související produkty"
 
-#: inc/product.php:127
+#: inc/product.php:131
 msgid "Sale"
 msgstr "Sleva"
 
-#: inc/product.php:128
+#: inc/product.php:132
 msgid "Sale!"
 msgstr "Sleva!"
 
 #. translators: Sale badge text.
-#: inc/product.php:130
+#: inc/product.php:134
 #, php-format
 msgid "Product on sale: %s"
 msgstr "Produkt ve slevě: %s"
 
-#: inc/product.php:131
+#: inc/product.php:135
 msgid "Product on sale"
 msgstr "Produkt za akční cenu"
 
-#: inc/product.php:132
+#: inc/product.php:136
 msgid "Choose an option"
 msgstr "Vyberte možnost"
 
-#: inc/product.php:133
+#: inc/product.php:137
 msgid "Clear"
 msgstr "Vyčistit"
 
 #. translators: Product name.
-#: inc/product.php:135
+#: inc/product.php:139
 #, php-format
 msgid "%s quantity"
 msgstr "%s množství"
 
-#: inc/product.php:136
+#: inc/product.php:140
 msgid "Quantity"
 msgstr "Množství"
 
-#: inc/product.php:137
+#: inc/product.php:141
 msgid "Product quantity"
 msgstr "Množství"
 
-#: inc/product.php:138
+#: inc/product.php:142
 msgid "Additional information"
 msgstr "Další informace"
 
 #. translators: Number of reviews.
-#: inc/product.php:140
+#: inc/product.php:144
 #, php-format
 msgid "Reviews (%d)"
 msgstr "Hodnocení (%d)"
 
-#: inc/product.php:141
+#: inc/product.php:145
 msgid "Reviews"
 msgstr "Recenze"
 
-#: inc/product.php:142
+#: inc/product.php:146
 msgid "There are no reviews yet."
 msgstr "Zatím zde nejsou žádné recenze."
 
 #. translators: Product name.
-#: inc/product.php:144
+#: inc/product.php:148
 #, php-format
 msgid "Be the first to review &ldquo;%s&rdquo;"
 msgstr "Buďte první, kdo ohodnotí &bdquo;%s&ldquo;"
 
-#: inc/product.php:145
+#: inc/product.php:149
 msgid "Your rating"
 msgstr "Vaše hodnocení"
 
-#: inc/product.php:146
+#: inc/product.php:150
 msgid "Rate&hellip;"
 msgstr "Hodnotit&hellip;"
 
-#: inc/product.php:147
+#: inc/product.php:151
 msgid "Perfect"
 msgstr "Skvělý"
 
-#: inc/product.php:148
+#: inc/product.php:152
 msgid "Good"
 msgstr "Dobrý"
 
-#: inc/product.php:149
+#: inc/product.php:153
 msgid "Average"
 msgstr "Průměrný"
 
-#: inc/product.php:150
+#: inc/product.php:154
 msgid "Not that bad"
 msgstr "Ne tak špatný"
 
-#: inc/product.php:151
+#: inc/product.php:155
 msgid "Very poor"
 msgstr "Velmi slabý"
 
-#: inc/product.php:152
+#: inc/product.php:156
 msgid "Your review"
 msgstr "Vaše recenze"
 
-#: inc/product.php:153
+#: inc/product.php:157
 msgid "Name"
 msgstr "Jméno"
 
-#: inc/product.php:154
+#: inc/product.php:158
 msgid "Email"
 msgstr "E-mail"
 
-#: inc/product.php:155
+#: inc/product.php:159
 msgid "You may also like&hellip;"
 msgstr "Mohlo by se Vám líbit&hellip;"
 
-#: inc/product.php:156
+#: inc/product.php:160
 msgid "From:"
 msgstr "Od:"
 
-#: inc/product.php:157
+#: inc/product.php:161
 msgid "Select options"
 msgstr "Výběr možností"
 
-#: inc/product.php:158
+#: inc/product.php:162
 msgid ""
 "This product has multiple variants. The options may be chosen on the product"
 " page"
 msgstr ""
 "Tento produkt má více variant. Možnosti lze vybrat na stránce produktu"
 
-#: inc/product.php:159
+#: inc/product.php:163
 msgid "Login"
 msgstr "Přihlášení"
 
-#: inc/product.php:160
+#: inc/product.php:164
 msgid "Username or email address"
 msgstr "Uživatelské jméno nebo e-mail"
 
-#: inc/product.php:161
+#: inc/product.php:165
 msgid "Required"
 msgstr "Povinné"
 
-#: inc/product.php:162
+#: inc/product.php:166
 msgid "Password"
 msgstr "Heslo"
 
-#: inc/product.php:163
+#: inc/product.php:167
 msgid "Remember me"
 msgstr "Zapamatujte si mě"
 
-#: inc/product.php:164
+#: inc/product.php:168
 msgid "Log in"
 msgstr "Přihlásit se"
 
-#: inc/product.php:165
+#: inc/product.php:169
 msgid "Lost your password?"
 msgstr "Zapomněli jste heslo?"
 
-#: inc/product.php:166
+#: inc/product.php:170
 msgid "Username"
 msgstr "Uživatelské jméno"
 
-#: inc/product.php:167
+#: inc/product.php:171
 msgid "Email address"
 msgstr "E-mailová adresa"
 
-#: inc/product.php:168
+#: inc/product.php:172
 msgid "Register"
 msgstr "Registrovat se"
 
-#: inc/product.php:169
+#: inc/product.php:173
 msgid "A link to set a new password will be sent to your email address."
 msgstr "Na váš e-mail bude zaslán odkaz pro nastavení nového hesla."
 
-#: inc/product.php:170
+#: inc/product.php:174 inc/product.php:270
 msgid "Store"
 msgstr "Obchod"
 
-#: inc/product.php:171
+#: inc/product.php:175
 msgid "Cart"
 msgstr "Košík"
 
-#: inc/product.php:172
+#: inc/product.php:176
 msgid "Checkout"
 msgstr "Pokladna"
 
-#: inc/product.php:173
+#: inc/product.php:177
 msgid "Home"
 msgstr "Domů"
 
-#: inc/product.php:174
+#: inc/product.php:178
 msgid "Default sorting"
 msgstr "Výchozí třídění"
 
-#: inc/product.php:175
+#: inc/product.php:179
 msgid "Sort by popularity"
 msgstr "Seřadit podle oblíbenosti"
 
-#: inc/product.php:176
+#: inc/product.php:180
 msgid "Sort by average rating"
 msgstr "Seřadit podle průměrného hodnocení"
 
-#: inc/product.php:177
+#: inc/product.php:181
 msgid "Sort by latest"
 msgstr "Seřadit od nejnovějších"
 
-#: inc/product.php:178
+#: inc/product.php:182
 msgid "Sort by price: low to high"
 msgstr "Seřadit podle ceny: od nejnižší k nejvyšší"
 
-#: inc/product.php:179
+#: inc/product.php:183
 msgid "Sort by price: high to low"
 msgstr "Seřadit podle ceny: od nejvyšší k nejnižší"
 
-#: inc/product.php:189
+#: inc/product.php:193
 msgid "day"
 msgstr "den"
 
-#: inc/product.php:189
+#: inc/product.php:193
 msgid "week"
 msgstr "týden"
 
-#: inc/product.php:189
+#: inc/product.php:193
 msgid "month"
 msgstr "měsíc"
 
-#: inc/product.php:189
+#: inc/product.php:193
 msgid "year"
 msgstr "rok"
 
@@ -1951,3 +1951,19 @@ msgstr "Svislá tvrdá skvrna od rezavé až po béžovou"
 msgctxt "Color name"
 msgid "Base / 2"
 msgstr "Základní úroveň / 2"
+
+#: inc/product.php:51
+msgid "Basic"
+msgstr "Základní"
+
+#: inc/product.php:52
+msgid "Professional"
+msgstr "Profesionální"
+
+#: inc/product.php:53
+msgid "Enterprise"
+msgstr "Podnikový"
+
+#: inc/product.php:54
+msgid "Discount"
+msgstr "Sleva"

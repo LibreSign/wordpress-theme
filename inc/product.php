@@ -48,6 +48,10 @@ function libresign_theme_product_label( $label ) {
 		'Custom logo' => __( 'Custom logo', 'libresign' ),
 		'Custom colors' => __( 'Custom colors', 'libresign' ),
 		'Sign up now' => __( 'Sign up now', 'libresign' ),
+		'Basic' => __( 'Basic', 'libresign' ),
+		'Professional' => __( 'Professional', 'libresign' ),
+		'Enterprise' => __( 'Enterprise', 'libresign' ),
+		'Discount' => __( 'Discount', 'libresign' ),
 		default => $label,
 	};
 }
@@ -247,3 +251,44 @@ add_action( 'rest_api_init', function () {
 		'schema'       => array( 'type' => 'object', 'additionalProperties' => array( 'type' => 'string', 'format' => 'uri' ), 'readonly' => true ),
 	) );
 } );
+
+/**
+ * Translate only presentation on storefront pages. Product and order names,
+ * slugs, variation descriptions and prices in storage remain unchanged.
+ */
+function libresign_theme_is_storefront_display(): bool {
+	return ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && ! wp_doing_cron()
+		&& function_exists( 'is_shop' ) && ( is_shop() || is_singular( 'product' ) );
+}
+
+add_filter( 'the_title', function ( $title, $id ) {
+	if ( ! libresign_theme_is_storefront_display() ) {
+		return $title;
+	}
+
+	if ( (int) $id === wc_get_page_id( 'shop' ) && 'Store' === $title ) {
+		return __( 'Store', 'libresign' );
+	}
+
+	return 'product' === get_post_type( $id ) ? libresign_theme_product_label( $title ) : $title;
+}, 10, 2 );
+
+add_filter( 'woocommerce_product_get_name', function ( $name ) {
+	return libresign_theme_is_storefront_display() ? libresign_theme_product_label( $name ) : $name;
+} );
+
+/** Localize the labels in the variation descriptions returned to the browser. */
+function libresign_theme_translate_variation_description( $data ) {
+	if ( isset( $data['variation_description'] ) && is_string( $data['variation_description'] ) ) {
+		$data['variation_description'] = strtr(
+			$data['variation_description'],
+			array(
+				'<b>Discount</b>' => '<b>' . esc_html( libresign_theme_product_label( 'Discount' ) ) . '</b>',
+				'<b>Yearly</b>' => '<b>' . esc_html( libresign_theme_product_label( 'Yearly' ) ) . '</b>',
+			)
+		);
+	}
+
+	return $data;
+}
+add_filter( 'woocommerce_available_variation', 'libresign_theme_translate_variation_description' );

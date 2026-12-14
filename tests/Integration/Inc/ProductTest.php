@@ -178,4 +178,49 @@ final class ProductTest extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_localizes_store_and_plan_titles_and_variation_descriptions_without_mutating_data() {
+		$translations = array(
+			'Store' => 'Loja',
+			'Basic' => 'Básico',
+			'Professional' => 'Profissional',
+			'Enterprise' => 'Empresarial',
+			'Discount' => 'Desconto',
+			'Yearly' => 'Anual',
+		);
+		$translate = static fn ( $translated, $original, $domain ) => 'libresign' === $domain ? ( $translations[ $original ] ?? $translated ) : $translated;
+		$product = ( new StoreFactory() )->plan();
+		$product->set_name( 'Basic' );
+		$product->save();
+		$shop_id = self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Store', 'post_status' => 'publish' ) );
+		$old_shop = get_option( 'woocommerce_shop_page_id' );
+		update_option( 'woocommerce_shop_page_id', $shop_id );
+		add_filter( 'gettext', $translate, 10, 3 );
+		try {
+			$this->go_to( get_permalink( $product->get_id() ) );
+			$this->assertTrue( is_singular( 'product' ) );
+			$this->assertSame( 'Básico', get_the_title( $product->get_id() ) );
+			$this->assertSame( 'Básico', $product->get_name() );
+			$this->assertSame( 'Basic', $product->get_name( 'edit' ) );
+			$this->assertSame( 'Basic', get_post( $product->get_id() )->post_title );
+			$this->assertSame( 'Loja', get_the_title( $shop_id ) );
+			$this->assertSame( 'Profissional', libresign_theme_product_label( 'Professional' ) );
+			$this->assertSame( 'Empresarial', libresign_theme_product_label( 'Enterprise' ) );
+			$other = self::factory()->post->create( array( 'post_title' => 'Basic' ) );
+			$this->assertSame( 'Basic', get_the_title( $other ) );
+			$data = array( 'variation_description' => '<p><b>Discount</b>: 10%</p><p><b>Yearly</b>: $ 660,00</p>', 'variation_id' => 1, 'display_price' => 600 );
+			$this->assertNotFalse( has_filter( 'woocommerce_available_variation', 'libresign_theme_translate_variation_description' ) );
+			$localized = libresign_theme_translate_variation_description( $data );
+			$this->assertSame( '<p><b>Desconto</b>: 10%</p><p><b>Anual</b>: $ 660,00</p>', $localized['variation_description'] );
+			$this->assertSame( $data['display_price'], $localized['display_price'] );
+			$this->assertSame( $data['variation_id'], $localized['variation_id'] );
+			$this->assertSame( array(), libresign_theme_translate_variation_description( array() ) );
+			$this->go_to( home_url( '/' ) );
+			$this->assertSame( 'Basic', get_the_title( $product->get_id() ) );
+			$this->assertSame( 'Basic', $product->get_name() );
+		} finally {
+			remove_filter( 'gettext', $translate, 10 );
+			update_option( 'woocommerce_shop_page_id', $old_shop );
+		}
+	}
+
 }
