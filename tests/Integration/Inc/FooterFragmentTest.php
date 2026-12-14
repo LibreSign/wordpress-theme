@@ -288,6 +288,31 @@ final class FooterFragmentTest extends WP_UnitTestCase {
 		$this->assertSame( str_replace( 'viewBox', 'viewbox', $markup ), $this->render( 'header', '<header>theme</header>' ) );
 	}
 
+	public function test_rewrites_the_embedded_language_menu_without_touching_other_navigation() {
+		$markup = '<header><a href="https://libresign.coop/pricing">Pricing</a><button aria-controls="language-menu"><img src="https://libresign.coop/en.svg"><span class="visually-hidden">English</span></button><ul id="language-menu"><li><a class="ud-submenu-link" lang="pt" href="https://libresign.coop/pt/fragments/header">pt</a></li><li><a class="ud-submenu-link" lang="pt-BR" href="https://libresign.coop/pt-BR/fragments/header">pt-BR</a></li><li><a class="ud-submenu-link" lang="ta" href="https://libresign.coop/ta/fragments/header">ta</a></li><li><a class="ud-submenu-link" href="https://hosted.weblate.org/">Help</a></li></ul></header>';
+		$actual = libresign_theme_site_fragment_language_menu(
+			$markup,
+			array(
+				'pt' => array(
+					'slug'         => 'pt',
+					'locale'       => 'pt_BR',
+					'name'         => 'Português',
+					'url'          => 'https://account.example.test/pt/?product=basic',
+					'current_lang' => true,
+					'flag'         => 'https://account.example.test/pt.svg',
+				),
+			)
+		);
+		$this->assertStringContainsString( 'href="https://account.example.test/pt/?product=basic"', $actual );
+		$this->assertSame( 1, substr_count( $actual, 'href="https://account.example.test/pt/?product=basic"' ) );
+		$this->assertStringNotContainsString( '/fragments/header', $actual );
+		$this->assertStringContainsString( 'aria-current="true"', $actual );
+		$this->assertStringContainsString( 'Current language: Português', $actual );
+		$this->assertStringContainsString( 'src="https://account.example.test/pt.svg"', $actual );
+		$this->assertStringContainsString( 'href="https://libresign.coop/pricing"', $actual );
+		$this->assertStringContainsString( 'href="https://hosted.weblate.org/"', $actual );
+	}
+
 	/**
 	 * @dataProvider provide_markup_that_runs_code
 	 */
