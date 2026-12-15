@@ -411,8 +411,8 @@ function libresign_theme_site_fragment_locale_lookup_keys() {
 	$candidates = array();
 
 	if ( function_exists( 'pll_current_language' ) ) {
-		$candidates[] = (string) pll_current_language( 'slug' );
 		$candidates[] = (string) pll_current_language( 'locale' );
+		$candidates[] = (string) pll_current_language( 'slug' );
 	}
 
 	$candidates[] = (string) determine_locale();
@@ -570,6 +570,113 @@ function libresign_theme_site_fragment_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'libresign_theme_site_fragment_enqueue_assets', 30 );
 
+
+/**
+ * Replace fragment-only language links with the URLs for the current WP request.
+ * @param string $html Header markup.
+ * @param array<string, array<string, mixed>> $languages Polylang switcher entries.
+ * @return string
+ */
+function libresign_theme_site_fragment_language_menu( $html, $languages ) {
+	$tags = array();
+	foreach ( $languages as $entry ) {
+		$slug = (string) $entry['slug'];
+		$tags[ SiteFragment::language_tag( $slug ) ] = $entry;
+		$tags[ SiteFragment::language_tag( (string) $entry['locale'] ) ] = $entry;
+	}
+
+	// The static site calls European Portuguese "pt" and Brazilian Portuguese "pt-BR".
+	// Prefer the exact locales over the historic WordPress slug "pt" for pt_BR.
+	if ( isset( $tags['pt-PT'] ) ) {
+		$tags['pt'] = $tags['pt-PT'];
+	}
+
+	$processor = new WP_HTML_Tag_Processor( $html );
+	$seen      = array();
+	$current   = null;
+	while ( $processor->next_tag( array( 'tag_name' => 'A', 'class_name' => 'ud-submenu-link' ) ) ) {
+		$tag = $processor->get_attribute( 'lang' );
+		if ( ! is_string( $tag ) ) {
+			continue; // Keep the Weblate call to action.
+		}
+		$entry = $tags[ SiteFragment::language_tag( $tag ) ] ?? null;
+		if ( ! is_array( $entry ) || empty( $entry['url'] ) || isset( $seen[ $entry['slug'] ] ) ) {
+			$processor->remove_attribute( 'href' );
+			$processor->set_attribute( 'hidden', true );
+			$processor->add_class( 'd-none' );
+			continue;
+		}
+
+		$seen[ $entry['slug'] ] = true;
+		$processor->set_attribute( 'href', (string) $entry['url'] );
+		if ( ! empty( $entry['current_lang'] ) ) {
+			$processor->set_attribute( 'aria-current', 'true' );
+			$current = $entry;
+		} else {
+			$processor->remove_attribute( 'aria-current' );
+		}
+	}
+
+	$html = $processor->get_updated_html();
+	if ( ! is_array( $current ) ) {
+		return $html;
+	}
+
+	// Keep the active flag and accessible name aligned with Polylang.
+	$processor = new WP_HTML_Tag_Processor( $html );
+	while ( $processor->next_tag( array( 'tag_name' => 'BUTTON' ) ) ) {
+		if ( 'language-menu' !== $processor->get_attribute( 'aria-controls' ) ) {
+			continue;
+		}
+		/* translators: %s: current language name. */
+		$label = sprintf( __( 'Current language: %s', 'libresign' ), (string) $current['name'] );
+		$processor->set_attribute( 'aria-label', $label );
+		if ( $processor->next_tag( array( 'tag_name' => 'IMG' ) ) && ! empty( $current['flag'] ) ) {
+			$processor->set_attribute( 'src', (string) $current['flag'] );
+		}
+		if ( $processor->next_tag( array( 'tag_name' => 'SPAN', 'class_name' => 'visually-hidden' ) ) && $processor->next_token() ) {
+			$processor->set_modifiable_text( $label );
+		}
+		break;
+	}
+
+	return $processor->get_updated_html();
+}
+
+/**
+ * Resolve the current request's language URLs through Polylang.
+ */
+function libresign_theme_site_fragment_languages() {
+	if ( ! function_exists( 'pll_the_languages' ) ) {
+		return array();
+	}
+
+	$languages = pll_the_languages( array( 'raw' => 1, 'hide_if_empty' => 0 ) );
+	if ( ! is_array( $languages ) ) {
+		return array();
+	}
+
+	$product = get_queried_object();
+	$options = get_option( 'polylang', array() );
+	if ( is_singular( 'product' ) && $product instanceof WP_Post && function_exists( 'pll_is_translated_post_type' ) && function_exists( 'pll_default_language' ) && ! pll_is_translated_post_type( 'product' ) && 1 === (int) ( $options['force_lang'] ?? 0 ) ) {
+		// Directory-mode Polylang supports the product query var at each language root.
+		// Do not duplicate product records or invent translated product permalinks.
+		foreach ( $languages as &$entry ) {
+			$entry['url'] = SiteFragment::shared_product_url(
+				(string) get_option( 'home' ),
+				$product->post_name,
+				(string) $entry['slug'],
+				(string) pll_default_language(),
+				! empty( $options['hide_default'] ),
+				! empty( $options['rewrite'] )
+			);
+		}
+		unset( $entry );
+	}
+
+	return $languages;
+}
+
 /**
  * Render the locally stored fragment HTML.
  *
@@ -583,6 +690,13 @@ function libresign_theme_render_site_fragment( $fragment_type ) {
 	}
 
 	$html = preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', (string) file_get_contents( $artifact['html_path'] ) ) ?? '';
+
+	if ( 'header' === $fragment_type ) {
+		$languages = libresign_theme_site_fragment_languages();
+		if ( ! empty( $languages ) ) {
+			$html = libresign_theme_site_fragment_language_menu( $html, $languages );
+		}
+	}
 
 	return trim( wp_kses( $html, libresign_theme_site_fragment_allowed_html() ) );
 }

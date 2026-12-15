@@ -288,6 +288,86 @@ final class FooterFragmentTest extends WP_UnitTestCase {
 		$this->assertSame( str_replace( 'viewBox', 'viewbox', $markup ), $this->render( 'header', '<header>theme</header>' ) );
 	}
 
+	public function test_rewrites_the_embedded_language_menu_without_touching_other_navigation() {
+		$markup = '<header><a href="https://libresign.coop/pricing">Pricing</a><button aria-controls="language-menu"><img src="https://libresign.coop/en.svg"><span class="visually-hidden">English</span></button><ul id="language-menu"><li><a class="ud-submenu-link" lang="pt" href="https://libresign.coop/pt/fragments/header">pt</a></li><li><a class="ud-submenu-link" lang="pt-BR" href="https://libresign.coop/pt-BR/fragments/header">pt-BR</a></li><li><a class="ud-submenu-link" lang="ta" href="https://libresign.coop/ta/fragments/header">ta</a></li><li><a class="ud-submenu-link" href="https://hosted.weblate.org/">Help</a></li></ul></header>';
+		$actual = libresign_theme_site_fragment_language_menu(
+			$markup,
+			array(
+				'pt' => array(
+					'slug'         => 'pt',
+					'locale'       => 'pt_BR',
+					'name'         => 'Português',
+					'url'          => 'https://account.example.test/pt/?product=basic',
+					'current_lang' => true,
+					'flag'         => 'https://account.example.test/pt.svg',
+				),
+			)
+		);
+		$this->assertStringContainsString( 'href="https://account.example.test/pt/?product=basic"', $actual );
+		$this->assertSame( 1, substr_count( $actual, 'href="https://account.example.test/pt/?product=basic"' ) );
+		$this->assertStringNotContainsString( '/fragments/header', $actual );
+		$this->assertStringContainsString( 'aria-current="true"', $actual );
+		$this->assertStringContainsString( 'Current language: Português', $actual );
+		$this->assertStringContainsString( 'src="https://account.example.test/pt.svg"', $actual );
+		$this->assertStringContainsString( 'href="https://libresign.coop/pricing"', $actual );
+		$this->assertStringContainsString( 'href="https://hosted.weblate.org/"', $actual );
+	}
+
+	public function test_distinguishes_portuguese_variants_and_preserves_other_languages() {
+		$markup = '<button aria-controls="other-menu">Other</button><button aria-controls="language-menu"><img src="/en.svg"><span class="visually-hidden">English</span></button><a class="ud-submenu-link" lang="pt" aria-current="true" href="/old">pt</a><a class="ud-submenu-link" lang="pt-BR" href="/old">pt-BR</a><a class="ud-submenu-link" lang="cs" href="/old">cs</a><a class="ud-submenu-link" lang="ta" href="/old">ta</a>';
+		$languages = array(
+			'pt' => array( 'slug' => 'pt', 'locale' => 'pt_BR', 'url' => '/pt/?product=basic', 'current_lang' => true, 'name' => 'Português (Brasil)', 'flag' => '/br.svg' ),
+			'pt-pt' => array( 'slug' => 'pt-pt', 'locale' => 'pt_PT', 'url' => '/pt-pt/?product=basic', 'current_lang' => false ),
+			'cs' => array( 'slug' => 'cs', 'locale' => 'cs_CZ', 'url' => '/cs/?product=basic', 'current_lang' => false ),
+			'ta' => array( 'slug' => 'ta', 'locale' => 'ta_IN', 'url' => '/ta/?product=basic', 'current_lang' => false ),
+		);
+		$actual = libresign_theme_site_fragment_language_menu( $markup, $languages );
+		$processor = new \WP_HTML_Tag_Processor( $actual );
+		$this->assertTrue( $processor->next_tag( array( 'tag_name' => 'A' ) ) );
+		$this->assertSame( 'pt', $processor->get_attribute( 'lang' ) );
+		$this->assertSame( '/pt-pt/?product=basic', $processor->get_attribute( 'href' ) );
+		$this->assertNull( $processor->get_attribute( 'aria-current' ) );
+		$this->assertTrue( $processor->next_tag( array( 'tag_name' => 'A' ) ) );
+		$this->assertSame( 'pt-BR', $processor->get_attribute( 'lang' ) );
+		$this->assertSame( '/pt/?product=basic', $processor->get_attribute( 'href' ) );
+		$this->assertSame( 'true', $processor->get_attribute( 'aria-current' ) );
+		$this->assertStringContainsString( 'href="/cs/?product=basic"', $actual );
+		$this->assertStringContainsString( 'href="/ta/?product=basic"', $actual );
+		$this->assertStringContainsString( 'src="/br.svg"', $actual );
+		$this->assertSame( 1, substr_count( $actual, 'aria-current="true"' ) );
+		$this->assertStringContainsString( '<button aria-controls="other-menu">Other</button>', $actual );
+	}
+
+	public function test_resolves_shared_product_language_urls_and_renders_the_header() {
+		// Polylang is optional in the WordPress test environment. This fixture
+		// models the documented raw switcher API and is empty outside this test.
+		require_once dirname( __DIR__, 2 ) . '/Support/PolylangFixture.php';
+		$fixture = \LibreSign_Test_Polylang_Fixture::class;
+		$fixture::$languages = array(
+			'en' => array( 'slug' => 'en', 'locale' => 'en_US', 'name' => 'English', 'url' => '/wrong/', 'current_lang' => true, 'flag' => '/en.svg' ),
+			'pt' => array( 'slug' => 'pt', 'locale' => 'pt_BR', 'name' => 'Português', 'url' => '/wrong/', 'current_lang' => false ),
+		);
+		$product_id = self::factory()->post->create( array( 'post_type' => 'product', 'post_status' => 'publish', 'post_name' => 'shared-basic' ) );
+		update_option( 'polylang', array( 'force_lang' => 1, 'hide_default' => true, 'rewrite' => true ) );
+		try {
+			$this->go_to( get_permalink( $product_id ) );
+			$this->assertTrue( is_singular( 'product' ) );
+			$links = libresign_theme_site_fragment_languages();
+			$this->assertSame( home_url( '/?product=shared-basic' ), $links['en']['url'] );
+			$this->assertSame( home_url( '/pt/?product=shared-basic' ), $links['pt']['url'] );
+			$this->store( array( array( 'header', 'default', '<header><a class="ud-submenu-link" lang="en" href="/old">en</a><a class="ud-submenu-link" lang="pt" href="/old">pt</a></header>' ) ) );
+			$this->assertStringContainsString( 'href="' . home_url( '/pt/?product=shared-basic' ) . '"', $this->render( 'header', '<header>theme</header>' ) );
+			$fixture::$translated = true;
+			$this->assertSame( '/wrong/', libresign_theme_site_fragment_languages()['pt']['url'] );
+			$fixture::$languages = '';
+			$this->assertSame( array(), libresign_theme_site_fragment_languages() );
+		} finally {
+			$fixture::$languages = array();
+			$fixture::$translated = false;
+			delete_option( 'polylang' );
+		}
+	}
+
 	/**
 	 * @dataProvider provide_markup_that_runs_code
 	 */
