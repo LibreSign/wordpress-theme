@@ -1,0 +1,1969 @@
+# Copyright (C) 2026 LibreCode
+# Distributed under the GNU General Public License v2 or later.
+# Inherited theme translations from WordPress.org translation projects Twenty Twenty-Four and Twenty Twenty-Five.
+# LibreSign-specific and remaining catalog entries translated for this localization update.
+msgid ""
+msgstr ""
+"Project-Id-Version: libresign 1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/app\n"
+"POT-Creation-Date: 2026-12-14T02:55:22+00:00\n"
+"PO-Revision-Date: 2026-12-14 00:00+0000\n"
+"Last-Translator: LibreSign contributors\n"
+"Language-Team: cs_CZ\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Domain: libresign\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "libresign"
+msgstr "libresign"
+
+#. Description of the theme
+#: style.css:6
+msgid "Nosso tema"
+msgstr "Naše šablona"
+
+#. Author of the theme
+#: style.css:4
+msgid "LibreCode"
+msgstr "LibreCode"
+
+#: inc/account.php:111
+msgid ""
+"Enter your email or username and we will send you a link to reset your "
+"password."
+msgstr ""
+"Zadejte e-mail nebo uživatelské jméno a zašleme vám odkaz pro obnovení "
+"hesla."
+
+#: inc/account.php:120
+msgid "Email or username"
+msgstr "E-mail nebo uživatelské jméno"
+
+#: inc/account.php:128
+msgid "Send reset link"
+msgstr "Odeslat odkaz pro obnovení"
+
+#: inc/account.php:132
+msgid "Back to sign in"
+msgstr "Zpět k přihlášení"
+
+#: inc/account.php:226
+msgid "Lost password"
+msgstr "Zapomenuté heslo"
+
+#: inc/checkout.php:21
+msgid "I agree to the terms and privacy policy before placing the order."
+msgstr ""
+"Před odesláním objednávky souhlasím s podmínkami a zásadami ochrany osobních"
+" údajů."
+
+#: inc/checkout.php:25 inc/checkout.php:38
+msgid "You must agree to the policies before completing the purchase."
+msgstr "Před dokončením nákupu musíte souhlasit se zásadami."
+
+#. translators: %s: policy page link
+#: inc/checkout.php:50
+#, php-format
+msgid "Read the %s."
+msgstr "Přečtěte si %s."
+
+#: inc/checkout.php:54
+msgid "terms and privacy policy"
+msgstr "podmínky a zásady ochrany osobních údajů"
+
+#: inc/cpf-cnpj.php:30 inc/cpf-cnpj.php:124
+msgid "CPF or CNPJ"
+msgstr "CPF nebo CNPJ"
+
+#: inc/cpf-cnpj.php:60 inc/cpf-cnpj.php:127
+msgid "Please enter your CPF or CNPJ."
+msgstr "Zadejte své CPF nebo CNPJ."
+
+#: inc/cpf-cnpj.php:61
+msgid "Please enter a valid CNPJ."
+msgstr "Zadejte platné CNPJ."
+
+#: inc/cpf-cnpj.php:62
+msgid "Please enter a valid CPF."
+msgstr "Zadejte platné CPF."
+
+#: inc/cpf-cnpj.php:63
+msgid "Please enter a valid CPF (11 digits) or CNPJ (14 characters)."
+msgstr "Zadejte platné CPF (11 číslic) nebo CNPJ (14 znaků)."
+
+#: inc/cpf-cnpj.php:128
+msgid "Please enter a valid CPF or CNPJ."
+msgstr "Zadejte platné CPF nebo CNPJ."
+
+#. translators: 1: HTTP status code, 2: requested URL.
+#: inc/footer-fragment.php:95
+#, php-format
+msgid "Unexpected HTTP status %1$d while fetching %2$s."
+msgstr "Neočekávaný stav HTTP %1$d při načítání %2$s."
+
+#: inc/footer-fragment.php:182
+msgid "A static site origin is required to synchronize fragments."
+msgstr "K synchronizaci fragmentů je nutný původ statického webu."
+
+#: inc/footer-fragment.php:231
+msgid "Fragment HTML is missing the expected CSS/JS references."
+msgstr "V HTML fragmentu chybí očekávané odkazy na CSS/JS."
+
+#. translators: %s: fragment type.
+#: inc/footer-fragment.php:363
+#, php-format
+msgid "Unable to create local storage for the %s fragment."
+msgstr "Nelze vytvořit místní úložiště pro fragment %s."
+
+#. translators: %s: current language name.
+#: inc/footer-fragment.php:632
+#, php-format
+msgid "Current language: %s"
+msgstr "Aktuální jazyk: %s"
+
+#: inc/github-site-webhook.php:36
+msgid "Site fragment integration"
+msgstr "Integrace fragmentů webu"
+
+#. translators: %s: REST webhook endpoint URL.
+#: inc/github-site-webhook.php:40
+#, php-format
+msgid ""
+"Sync shared header and footer fragments after the GitHub production deploy "
+"finishes. Configure the repository webhook to post to %s using the "
+"workflow_run event."
+msgstr ""
+"Synchronizujte sdílené fragmenty záhlaví a zápatí po dokončení produkčního "
+"nasazení na GitHubu. Nastavte webhook repozitáře tak, aby odesílal na %s "
+"pomocí události workflow_run."
+
+#: inc/github-site-webhook.php:58
+msgid "GitHub webhook secret"
+msgstr "Tajný klíč webhooku GitHub"
+
+#: inc/github-site-webhook.php:61
+msgid ""
+"Use the same shared secret in the GitHub repository webhook and in this "
+"theme setting."
+msgstr ""
+"Použijte stejný sdílený tajný klíč ve webhooku repozitáře GitHub a v tomto "
+"nastavení šablony."
+
+#: inc/github-site-webhook.php:77
+msgid "Static site origin"
+msgstr "Původ statického webu"
+
+#: inc/github-site-webhook.php:80
+msgid ""
+"Production URL used to fetch /fragments/header and /fragments/footer after a"
+" successful deploy."
+msgstr ""
+"Produkční URL používaná k načtení /fragments/header a /fragments/footer po "
+"úspěšném nasazení."
+
+#: inc/github-site-webhook.php:96
+msgid "GitHub repository"
+msgstr "Repozitář GitHub"
+
+#: inc/github-site-webhook.php:99
+msgid "Expected repository full name for incoming workflow_run deliveries."
+msgstr "Očekávaný úplný název repozitáře pro příchozí události workflow_run."
+
+#: inc/github-site-webhook.php:115
+msgid "Monitored workflow name"
+msgstr "Název sledovaného workflow"
+
+#: inc/github-site-webhook.php:118
+msgid ""
+"Exact GitHub Actions workflow name that represents the production deploy."
+msgstr ""
+"Přesný název workflow GitHub Actions představujícího produkční nasazení."
+
+#: inc/github-site-webhook.php:134
+msgid "Monitored branch name"
+msgstr "Název sledované větve"
+
+#: inc/github-site-webhook.php:137
+msgid ""
+"Expected branch name for the monitored workflow (e.g. gh-pages for pages "
+"build and deployment)."
+msgstr ""
+"Očekávaný název větve sledovaného workflow (např. gh-pages pro sestavení a "
+"nasazení stránek)."
+
+#: inc/github-site-webhook.php:346
+msgid "The GitHub webhook secret is not configured."
+msgstr "Tajný klíč webhooku GitHub není nastaven."
+
+#: inc/github-site-webhook.php:355
+msgid "The webhook request does not look like a GitHub delivery."
+msgstr "Požadavek webhooku nevypadá jako doručení z GitHubu."
+
+#: inc/github-site-webhook.php:365
+msgid "Invalid GitHub webhook signature."
+msgstr "Neplatný podpis webhooku GitHub."
+
+#: inc/github-site-webhook.php:393
+msgid "The GitHub webhook payload must be valid JSON."
+msgstr "Data webhooku GitHub musí být platný JSON."
+
+#: inc/product.php:36
+msgid "Term length"
+msgstr "Doba předplatného"
+
+#: inc/product.php:37
+msgid "Available features"
+msgstr "Dostupné funkce"
+
+#: inc/product.php:38
+msgid "Storage"
+msgstr "Úložiště"
+
+#: inc/product.php:39
+msgid "Monthly"
+msgstr "Měsíčně"
+
+#: inc/product.php:40
+msgid "Yearly"
+msgstr "Ročně"
+
+#: inc/product.php:41
+msgid "Forms"
+msgstr "Formuláře"
+
+#: inc/product.php:42
+msgid "Calendar"
+msgstr "Kalendář"
+
+#: inc/product.php:43
+msgid "Task Manager"
+msgstr "Správce úkolů"
+
+#: inc/product.php:44
+msgid "Document editor"
+msgstr "Editor dokumentů"
+
+#: inc/product.php:45
+msgid "Video conference"
+msgstr "Videokonference"
+
+#: inc/product.php:46
+msgid "Support/Consultancy"
+msgstr "Podpora a poradenství"
+
+#: inc/product.php:47
+msgid "Custom domain"
+msgstr "Vlastní doména"
+
+#: inc/product.php:48
+msgid "Custom logo"
+msgstr "Vlastní logo"
+
+#: inc/product.php:49
+msgid "Custom colors"
+msgstr "Vlastní barvy"
+
+#: inc/product.php:50
+msgid "Sign up now"
+msgstr "Předplatit nyní"
+
+#: inc/product.php:89
+msgid "Related products"
+msgstr "Související produkty"
+
+#: inc/product.php:131
+msgid "Sale"
+msgstr "Sleva"
+
+#: inc/product.php:132
+msgid "Sale!"
+msgstr "Sleva!"
+
+#. translators: Sale badge text.
+#: inc/product.php:134
+#, php-format
+msgid "Product on sale: %s"
+msgstr "Produkt ve slevě: %s"
+
+#: inc/product.php:135
+msgid "Product on sale"
+msgstr "Produkt za akční cenu"
+
+#: inc/product.php:136
+msgid "Choose an option"
+msgstr "Vyberte možnost"
+
+#: inc/product.php:137
+msgid "Clear"
+msgstr "Vyčistit"
+
+#. translators: Product name.
+#: inc/product.php:139
+#, php-format
+msgid "%s quantity"
+msgstr "%s množství"
+
+#: inc/product.php:140
+msgid "Quantity"
+msgstr "Množství"
+
+#: inc/product.php:141
+msgid "Product quantity"
+msgstr "Množství"
+
+#: inc/product.php:142
+msgid "Additional information"
+msgstr "Další informace"
+
+#. translators: Number of reviews.
+#: inc/product.php:144
+#, php-format
+msgid "Reviews (%d)"
+msgstr "Hodnocení (%d)"
+
+#: inc/product.php:145
+msgid "Reviews"
+msgstr "Recenze"
+
+#: inc/product.php:146
+msgid "There are no reviews yet."
+msgstr "Zatím zde nejsou žádné recenze."
+
+#. translators: Product name.
+#: inc/product.php:148
+#, php-format
+msgid "Be the first to review &ldquo;%s&rdquo;"
+msgstr "Buďte první, kdo ohodnotí &bdquo;%s&ldquo;"
+
+#: inc/product.php:149
+msgid "Your rating"
+msgstr "Vaše hodnocení"
+
+#: inc/product.php:150
+msgid "Rate&hellip;"
+msgstr "Hodnotit&hellip;"
+
+#: inc/product.php:151
+msgid "Perfect"
+msgstr "Skvělý"
+
+#: inc/product.php:152
+msgid "Good"
+msgstr "Dobrý"
+
+#: inc/product.php:153
+msgid "Average"
+msgstr "Průměrný"
+
+#: inc/product.php:154
+msgid "Not that bad"
+msgstr "Ne tak špatný"
+
+#: inc/product.php:155
+msgid "Very poor"
+msgstr "Velmi slabý"
+
+#: inc/product.php:156
+msgid "Your review"
+msgstr "Vaše recenze"
+
+#: inc/product.php:157
+msgid "Name"
+msgstr "Jméno"
+
+#: inc/product.php:158
+msgid "Email"
+msgstr "E-mail"
+
+#: inc/product.php:159
+msgid "You may also like&hellip;"
+msgstr "Mohlo by se Vám líbit&hellip;"
+
+#: inc/product.php:160
+msgid "From:"
+msgstr "Od:"
+
+#: inc/product.php:161
+msgid "Select options"
+msgstr "Výběr možností"
+
+#: inc/product.php:162
+msgid ""
+"This product has multiple variants. The options may be chosen on the product"
+" page"
+msgstr ""
+"Tento produkt má více variant. Možnosti lze vybrat na stránce produktu"
+
+#: inc/product.php:163
+msgid "Login"
+msgstr "Přihlášení"
+
+#: inc/product.php:164
+msgid "Username or email address"
+msgstr "Uživatelské jméno nebo e-mail"
+
+#: inc/product.php:165
+msgid "Required"
+msgstr "Povinné"
+
+#: inc/product.php:166
+msgid "Password"
+msgstr "Heslo"
+
+#: inc/product.php:167
+msgid "Remember me"
+msgstr "Zapamatujte si mě"
+
+#: inc/product.php:168
+msgid "Log in"
+msgstr "Přihlásit se"
+
+#: inc/product.php:169
+msgid "Lost your password?"
+msgstr "Zapomněli jste heslo?"
+
+#: inc/product.php:170
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+#: inc/product.php:171
+msgid "Email address"
+msgstr "E-mailová adresa"
+
+#: inc/product.php:172
+msgid "Register"
+msgstr "Registrovat se"
+
+#: inc/product.php:173
+msgid "A link to set a new password will be sent to your email address."
+msgstr "Na váš e-mail bude zaslán odkaz pro nastavení nového hesla."
+
+#: inc/product.php:174 inc/product.php:270
+msgid "Store"
+msgstr "Obchod"
+
+#: inc/product.php:175
+msgid "Cart"
+msgstr "Košík"
+
+#: inc/product.php:176
+msgid "Checkout"
+msgstr "Pokladna"
+
+#: inc/product.php:177
+msgid "Home"
+msgstr "Domů"
+
+#: inc/product.php:178
+msgid "Default sorting"
+msgstr "Výchozí třídění"
+
+#: inc/product.php:179
+msgid "Sort by popularity"
+msgstr "Seřadit podle oblíbenosti"
+
+#: inc/product.php:180
+msgid "Sort by average rating"
+msgstr "Seřadit podle průměrného hodnocení"
+
+#: inc/product.php:181
+msgid "Sort by latest"
+msgstr "Seřadit od nejnovějších"
+
+#: inc/product.php:182
+msgid "Sort by price: low to high"
+msgstr "Seřadit podle ceny: od nejnižší k nejvyšší"
+
+#: inc/product.php:183
+msgid "Sort by price: high to low"
+msgstr "Seřadit podle ceny: od nejvyšší k nejnižší"
+
+#: inc/product.php:193
+msgid "day"
+msgstr "den"
+
+#: inc/product.php:193
+msgid "week"
+msgstr "týden"
+
+#: inc/product.php:193
+msgid "month"
+msgstr "měsíc"
+
+#: inc/product.php:193
+msgid "year"
+msgstr "rok"
+
+#: inc/registration.php:45
+msgid "You must accept the terms to create your workspace."
+msgstr "Pro vytvoření pracovního prostoru musíte přijmout podmínky."
+
+#: patterns/banner-hero.php:3
+msgctxt "Pattern title"
+msgid "Hero"
+msgstr "Hrdina"
+
+#: patterns/banner-hero.php:7
+msgctxt "Pattern description"
+msgid "A hero section with a title, a paragraph, a CTA button, and an image."
+msgstr "Úvodní blok s nadpisem, odstavcem, tlačítkem CTA a obrázkem."
+
+#: patterns/banner-hero.php:18
+msgctxt "Heading of the hero section"
+msgid "A commitment to innovation and sustainability"
+msgstr "Závazek k inovacím a udržitelnosti"
+
+#: patterns/banner-hero.php:26
+msgctxt "Content of the hero section"
+msgid ""
+"Études is a pioneering firm that seamlessly merges creativity and "
+"functionality to redefine architectural excellence."
+msgstr ""
+"Études je průkopnická firma, která hladce spojuje kreativitu a funkčnost a "
+"tím přepisuje standardy architektonické dokonalosti."
+
+#: patterns/banner-hero.php:37
+msgctxt "Button text of the hero section"
+msgid "About us"
+msgstr "O nás"
+
+#: patterns/banner-hero.php:52
+msgid "Building exterior in Toronto, Canada"
+msgstr "Exteriér budovy v Torontu, Kanada"
+
+#: patterns/banner-project-description.php:3
+msgctxt "Pattern title"
+msgid "Project description"
+msgstr "Popis projektu"
+
+#: patterns/banner-project-description.php:7
+msgctxt "Pattern description"
+msgid "Project description section with title, paragraph, and an image."
+msgstr "Část s popisem projektu obsahující nadpis, odstavec a obrázek."
+
+#: patterns/banner-project-description.php:17
+msgctxt "Sample title for a project or post"
+msgid "Art Gallery — Overview"
+msgstr "Galerie umění — Přehled"
+
+#: patterns/banner-project-description.php:26
+msgctxt "Sample descriptive text for a project or post."
+msgid ""
+"This transformative project seeks to enhance the gallery's infrastructure, "
+"accessibility, and exhibition spaces while preserving its rich cultural "
+"heritage."
+msgstr ""
+"Cílem tohoto transformačního projektu je zlepšit infrastrukturu galerie, "
+"její přístupnost a výstavní prostory a zároveň zachovat její bohaté kulturní"
+" dědictví."
+
+#: patterns/banner-project-description.php:41
+msgid "Hyatt Regency San Francisco, San Francisco, United States"
+msgstr "Hyatt Regency San Francisco, San Francisco, Spojené státy americké"
+
+#: patterns/cta-content-image-on-right.php:3
+msgctxt "Pattern title"
+msgid "Call to action with image on right"
+msgstr "Výzva k akci s obrázkem vpravo"
+
+#: patterns/cta-content-image-on-right.php:7
+msgctxt "Pattern description"
+msgid ""
+"A title, paragraph, two CTA buttons, and an image for a general CTA section."
+msgstr ""
+"Nadpis, odstavec, dvě tlačítka s výzvou k akci a obrázek pro obecnou sekci s"
+" výzvou k akci."
+
+#: patterns/cta-content-image-on-right.php:18
+msgctxt "Sample heading"
+msgid "Enhance your architectural journey with the Études Architect app."
+msgstr "Obohaťte své architektonické zážitky s aplikací Études Architect."
+
+#: patterns/cta-content-image-on-right.php:24
+#: patterns/text-alternating-images.php:44
+msgctxt "Sample list item"
+msgid "Collaborate with fellow architects."
+msgstr "Spolupracujte s ostatními architekty."
+
+#: patterns/cta-content-image-on-right.php:28
+#: patterns/text-alternating-images.php:48
+msgctxt "Sample list item"
+msgid "Showcase your projects."
+msgstr "Představte své projekty."
+
+#: patterns/cta-content-image-on-right.php:32
+#: patterns/text-alternating-images.php:52
+msgctxt "Sample list item"
+msgid "Experience the world of architecture."
+msgstr "Objevte svět architektury."
+
+#: patterns/cta-content-image-on-right.php:41
+msgctxt "Button text of this section"
+msgid "Download app"
+msgstr "Stáhněte si aplikaci"
+
+#: patterns/cta-content-image-on-right.php:47
+msgctxt "Button text of this section"
+msgid "How it works"
+msgstr "Jak to funguje"
+
+#: patterns/cta-content-image-on-right.php:59
+#: patterns/cta-services-image-left.php:19
+msgid "White abstract geometric artwork from Dresden, Germany"
+msgstr "Bílé abstraktní geometrické umělecké dílo z Drážďan, Německo"
+
+#: patterns/cta-services-image-left.php:3
+msgctxt "Pattern title"
+msgid "Services call to action with image on left"
+msgstr "Výzva k akci se službami a obrázkem vlevo"
+
+#: patterns/cta-services-image-left.php:7
+msgctxt "Pattern description"
+msgid "An image, title, paragraph and a CTA button to describe services."
+msgstr ""
+"Obrázek, nadpis, odstavec a tlačítko s výzvou k akci (CTA) k popisu služeb."
+
+#: patterns/cta-services-image-left.php:28
+msgctxt "Sample heading of the services pattern"
+msgid "Guiding your business through the project"
+msgstr "Provázíme vaši firmu celým projektem"
+
+#: patterns/cta-services-image-left.php:32
+msgctxt "Sample description of the services pattern"
+msgid ""
+"Experience the fusion of imagination and expertise with Études—the catalyst "
+"for architectural transformations that enrich the world around us."
+msgstr ""
+"Zažijte spojení fantazie a odbornosti s Études – hnací silou "
+"architektonických proměn, které obohacují svět kolem nás."
+
+#: patterns/cta-services-image-left.php:39
+msgctxt "Sample button text to view the services"
+msgid "Our services"
+msgstr "Naše služby"
+
+#: patterns/cta-subscribe-centered.php:3
+msgctxt "Pattern title"
+msgid "Centered call to action"
+msgstr "Výzva k akci uprostřed stránky"
+
+#: patterns/cta-subscribe-centered.php:7
+msgctxt "Pattern description"
+msgid "Subscribers CTA section with a title, a paragraph and a CTA button."
+msgstr ""
+"Sekce s výzvou k akci pro předplatitele obsahující nadpis, odstavec a "
+"tlačítko s výzvou k akci."
+
+#: patterns/cta-subscribe-centered.php:20
+msgctxt "Sample text for Subscriber Heading with numbers"
+msgid "Join 900+ subscribers"
+msgstr "Přidejte se k více než 900 odběratelům"
+
+#: patterns/cta-subscribe-centered.php:24
+msgctxt "Sample text for Subscriber Description"
+msgid "Stay in the loop with everything you need to know."
+msgstr "Buďte vždy v obraze a mějte přehled o všem, co potřebujete vědět."
+
+#: patterns/cta-subscribe-centered.php:31
+msgctxt "Sample text for Sign Up Button"
+msgid "Sign up"
+msgstr "Zaregistrujte se"
+
+#: patterns/gallery-full-screen-image.php:3
+msgctxt "Pattern title"
+msgid "Full screen image"
+msgstr "Obrázek na celou obrazovku"
+
+#: patterns/gallery-full-screen-image.php:6
+msgctxt "Pattern description"
+msgid "A cover image section that covers the entire width."
+msgstr "Oblast s obrázkem na obálce, která zabírá celou šířku."
+
+#: patterns/gallery-offset-images-grid-4-col.php:3
+msgctxt "Pattern title"
+msgid "Offset gallery, 4 columns"
+msgstr "Galerie s odsazením, 4 sloupce"
+
+#: patterns/gallery-offset-images-grid-4-col.php:8
+msgctxt "Pattern description"
+msgid "A gallery section with 4 columns and offset images."
+msgstr "Sekce galerie se čtyřmi sloupci a posunutými obrázky."
+
+#: patterns/gallery-project-layout.php:3
+msgctxt "Pattern title"
+msgid "Project layout"
+msgstr "Struktura projektu"
+
+#: patterns/gallery-project-layout.php:7
+msgctxt "Pattern description"
+msgid "A gallery section with a project layout with 2 images."
+msgstr "Sekce galerie s rozložením projektu obsahujícím 2 obrázky."
+
+#: patterns/gallery-project-layout.php:21
+msgid ""
+"An empty staircase under an angular roof in Darling Harbour, Sydney, "
+"Australia"
+msgstr ""
+"Prázdné schodiště pod šikmou střechou v Darling Harbour v australském Sydney"
+
+#: patterns/gallery-project-layout.php:26
+msgctxt "Sample text for the feature area"
+msgid ""
+"1. Through Études, we aspire to redefine architectural boundaries and usher "
+"in a new era of design excellence that leaves an indelible mark on the built"
+" environment."
+msgstr ""
+"1. Prostřednictvím projektu Études se snažíme posunout hranice architektury "
+"a nastolit novou éru designové dokonalosti, která zanechá nesmazatelnou "
+"stopu v zastavěném prostředí."
+
+#: patterns/gallery-project-layout.php:38
+msgctxt "Sample text for the feature area"
+msgid ""
+"Our comprehensive suite of professional services caters to a diverse "
+"clientele, ranging from homeowners to commercial developers. With a "
+"commitment to innovation and sustainability, Études is the bridge that "
+"transforms architectural dreams into remarkable built realities."
+msgstr ""
+"Naše komplexní nabídka profesionálních služeb je určena širokému spektru "
+"klientů, od majitelů rodinných domů až po developery komerčních projektů. "
+"Díky svému zaměření na inovace a udržitelnost je Études mostem, který "
+"proměňuje architektonické sny v pozoruhodné stavby."
+
+#: patterns/gallery-project-layout.php:49
+msgctxt "Sample text for the feature area"
+msgid ""
+"2. Case studies that celebrate the artistry can fuel curiosity and ignite "
+"inspiration."
+msgstr ""
+"2. Případové studie, které vyzdvihují uměleckou stránku, mohou podnítit "
+"zvědavost a být zdrojem inspirace."
+
+#: patterns/gallery-project-layout.php:54
+msgid "Art Gallery of Ontario, Toronto, Canada"
+msgstr "Umělecká galerie Ontaria, Toronto, Kanada"
+
+#: patterns/hidden-404.php:3
+msgctxt "Pattern title"
+msgid "404"
+msgstr "404"
+
+#: patterns/hidden-404.php:10
+msgctxt "Heading for a webpage that is not found"
+msgid "Page Not Found"
+msgstr "Stránka nebyla nalezena"
+
+#: patterns/hidden-404.php:13
+msgctxt "Message to convey that a webpage could not be found"
+msgid ""
+"The page you are looking for does not exist, or it has been moved. Please "
+"try searching using the form below."
+msgstr ""
+"Stránka, kterou hledáte, neexistuje nebo byla přesunuta. Zkuste ji vyhledat "
+"pomocí níže uvedeného formuláře."
+
+#: patterns/hidden-comments.php:3
+msgctxt "Pattern title"
+msgid "Comments"
+msgstr "Komentáře"
+
+#: patterns/hidden-comments.php:12
+msgid "Comments"
+msgstr "Komentáře"
+
+#: patterns/hidden-no-results.php:3
+msgctxt "Pattern title"
+msgid "No results"
+msgstr "Žádné výsledky"
+
+#: patterns/hidden-no-results.php:9
+msgctxt "Message explaining that there are no results returned from a search"
+msgid "No posts were found."
+msgstr "Nebyly nalezeny žádné příspěvky."
+
+#: patterns/hidden-post-navigation.php:3
+msgctxt "Pattern title"
+msgid "Post navigation"
+msgstr "Navigace mezi příspěvky"
+
+#: patterns/hidden-post-navigation.php:9
+#: patterns/hidden-post-navigation.php:10
+msgid "Posts"
+msgstr "Příspěvky"
+
+#: patterns/hidden-post-navigation.php:11
+msgctxt ""
+"Label before the title of the previous post. There is a space after the "
+"colon."
+msgid "Previous: "
+msgstr "Předchozí: "
+
+#: patterns/hidden-post-navigation.php:12
+msgctxt ""
+"Label before the title of the next post. There is a space after the colon."
+msgid "Next: "
+msgstr "Další: "
+
+#: patterns/hidden-search.php:3
+msgctxt "Pattern title"
+msgid "Search"
+msgstr "Hledat"
+
+#: patterns/hidden-search.php:9
+msgctxt "search form label"
+msgid "Search"
+msgstr "Hledat"
+
+#: patterns/hidden-search.php:9
+msgctxt "search button text"
+msgid "Search"
+msgstr "Hledat"
+
+#: patterns/posts-1-col.php:3
+msgctxt "Pattern title"
+msgid "List of posts, 1 column"
+msgstr "Seznam příspěvků, 1 sloupec"
+
+#: patterns/posts-1-col.php:7
+msgctxt "Pattern description"
+msgid "A list of posts, 1 column."
+msgstr "Seznam příspěvků, 1 sloupec."
+
+#: patterns/posts-3-col.php:3
+msgctxt "Pattern title"
+msgid "List of posts, 3 columns"
+msgstr "Seznam příspěvků, 3 sloupce"
+
+#: patterns/posts-3-col.php:7
+msgctxt "Pattern description"
+msgid "A list of posts, 3 columns."
+msgstr "Seznam příspěvků, 3 sloupce."
+
+#: patterns/posts-images-only-3-col.php:3
+msgctxt "Pattern title"
+msgid "Posts with featured images only, 3 columns"
+msgstr "Pouze příspěvky s úvodním obrázkem, 3 sloupce"
+
+#: patterns/posts-images-only-3-col.php:7
+msgctxt "Pattern description"
+msgid "A list of posts with featured images only, 3 columns."
+msgstr "Seznam příspěvků pouze s úvodními obrázky, ve třech sloupcích."
+
+#: patterns/posts-images-only-offset-4-col.php:3
+msgctxt "Pattern title"
+msgid "Offset posts with featured images only, 4 columns"
+msgstr "Články s úvodními obrázky, 4 sloupce"
+
+#: patterns/posts-images-only-offset-4-col.php:6
+msgctxt "Pattern description"
+msgid "A list of posts with featured images only, 4 columns."
+msgstr "Seznam příspěvků pouze s úvodními obrázky, ve čtyřech sloupcích."
+
+#: patterns/posts-list.php:3
+msgctxt "Pattern title"
+msgid "List of posts without images, 1 column"
+msgstr "Seznam příspěvků bez obrázků, 1 sloupec"
+
+#: patterns/posts-list.php:7
+msgctxt "Pattern description"
+msgid "A list of posts without images, 1 column."
+msgstr "Seznam příspěvků bez obrázků, 1 sloupec."
+
+#: patterns/posts-list.php:14
+msgid "Watch, Read, Listen"
+msgstr "Sledujte, čtěte, poslouchejte"
+
+#: patterns/related-products.php:3
+msgctxt "Pattern title"
+msgid "Related products"
+msgstr "Související produkty"
+
+#: patterns/saas-onboarding.php:3
+msgctxt "Pattern title"
+msgid "SaaS onboarding"
+msgstr "Začínáme se SaaS"
+
+#: patterns/saas-onboarding.php:12
+msgid "How your LibreSign workspace works"
+msgstr "Jak funguje váš pracovní prostor LibreSign"
+
+#: patterns/saas-onboarding.php:20
+msgid "1. Choose a plan"
+msgstr "1. Vyberte tarif"
+
+#: patterns/saas-onboarding.php:24
+msgid "Pick the plan that fits your team."
+msgstr "Vyberte tarif, který vyhovuje vašemu týmu."
+
+#: patterns/saas-onboarding.php:32
+msgid "2. Create your workspace"
+msgstr "2. Vytvořte pracovní prostor"
+
+#: patterns/saas-onboarding.php:36
+msgid "Set your email and password and complete the payment."
+msgstr "Zadejte e-mail a heslo a dokončete platbu."
+
+#: patterns/saas-onboarding.php:44
+msgid "3. Start signing"
+msgstr "3. Začněte podepisovat"
+
+#: patterns/saas-onboarding.php:48
+msgid "Sign in to LibreSign with the same email and password."
+msgstr "Přihlaste se do LibreSign stejným e-mailem a heslem."
+
+#: patterns/team-4-col.php:3
+msgctxt "Pattern title"
+msgid "Team members, 4 columns"
+msgstr "Členové týmu, 4 sloupce"
+
+#: patterns/team-4-col.php:7
+msgctxt "Pattern description"
+msgid ""
+"A team section, with a heading, a paragraph, and 4 columns for team members."
+msgstr "Sekce týmu s nadpisem, odstavcem a čtyřmi sloupci pro členy týmu."
+
+#: patterns/team-4-col.php:11
+msgctxt "Name of team pattern"
+msgid "Team members"
+msgstr "Členové týmu"
+
+#: patterns/team-4-col.php:16
+msgctxt "Sample heading for the team pattern"
+msgid "Meet our team"
+msgstr "Seznamte se s naším týmem"
+
+#: patterns/team-4-col.php:20
+msgctxt "Sample descriptive text of the team pattern"
+msgid ""
+"Our comprehensive suite of professionals caters to a diverse team, ranging "
+"from seasoned architects to renowned engineers."
+msgstr ""
+"Náš komplexní tým odborníků se skládá z rozmanitých členů, od zkušených "
+"architektů až po renomované inženýry."
+
+#: patterns/team-4-col.php:44
+msgctxt "Sample name of a team member"
+msgid "Francesca Piovani"
+msgstr "Francesca Piovani"
+
+#: patterns/team-4-col.php:49
+msgctxt "Sample role of a team member"
+msgid "Founder, CEO & Architect"
+msgstr "Zakladatel, generální ředitel a architekt"
+
+#: patterns/team-4-col.php:68
+msgctxt "Sample name of a team member"
+msgid "Rhye Moore"
+msgstr "Rhye Moore"
+
+#: patterns/team-4-col.php:73
+msgctxt "Sample role of a team member"
+msgid "Engineering Manager"
+msgstr "vedoucí inženýr"
+
+#: patterns/team-4-col.php:92
+msgctxt "Sample name of a team member"
+msgid "Helga Steiner"
+msgstr "Helga Steinerová"
+
+#: patterns/team-4-col.php:97
+msgctxt "Sample role of a team member"
+msgid "Architect"
+msgstr "Architekt"
+
+#: patterns/team-4-col.php:116
+msgctxt "Sample name of a team member"
+msgid "Ivan Lawrence"
+msgstr "Ivan Lawrence"
+
+#: patterns/team-4-col.php:121
+msgctxt "Sample role of a team member"
+msgid "Project Manager"
+msgstr "Projektový manažer"
+
+#: patterns/testimonial-centered.php:3
+msgctxt "Pattern title"
+msgid "Centered testimonial"
+msgstr "Svědectví uprostřed"
+
+#: patterns/testimonial-centered.php:8
+msgctxt "Pattern description"
+msgid "A centered testimonial section with a avatar, name, and job title."
+msgstr "Vycentrovaná sekce reference s avatarem, jménem a pracovní pozicí."
+
+#: patterns/testimonial-centered.php:12
+msgctxt "Name of testimonial pattern"
+msgid "Testimonial"
+msgstr "Reference"
+
+#: patterns/testimonial-centered.php:18
+msgctxt "Testimonial Text or Review Text Got From the Person"
+msgid ""
+"“Études has saved us thousands of hours of work and has unlocked insights we"
+" never thought possible.”"
+msgstr ""
+"„Études nám ušetřilo tisíce hodin práce a odhalilo nám souvislosti, o "
+"kterých jsme si nikdy nemysleli, že by mohly existovat.“"
+
+#: patterns/testimonial-centered.php:26
+msgctxt "Name of testimonial citation group"
+msgid "Testimonial source"
+msgstr "Zdroj reference"
+
+#: patterns/testimonial-centered.php:35
+msgctxt "Name of Person Provided the Testimonial"
+msgid "Annie Steiner"
+msgstr "Annie Steinerová"
+
+#: patterns/testimonial-centered.php:39
+msgctxt "Designation of Person Provided Testimonial"
+msgid "CEO, Greenprint"
+msgstr "Generální ředitel, Greenprint"
+
+#: patterns/text-alternating-images.php:3
+msgctxt "Pattern title"
+msgid "Text with alternating images"
+msgstr "Text proložený obrázky"
+
+#: patterns/text-alternating-images.php:7
+msgctxt "Pattern description"
+msgid ""
+"A text section, then a two column section with text in one and image in "
+"another."
+msgstr ""
+"Textová sekce následovaná dvěma sloupci, jedním s textem a druhým s "
+"obrázkem."
+
+#: patterns/text-alternating-images.php:19
+msgctxt "Sample heading content"
+msgid "An array of resources"
+msgstr "Široká škála zdrojů"
+
+#: patterns/text-alternating-images.php:23
+msgctxt "Sample subheading content"
+msgid ""
+"Our comprehensive suite of professional services caters to a diverse "
+"clientele, ranging from homeowners to commercial developers."
+msgstr ""
+"Naše komplexní nabídka profesionálních služeb je určena širokému spektru "
+"klientů, od majitelů nemovitostí až po developery komerčních projektů."
+
+#: patterns/text-alternating-images.php:37
+msgctxt "Sample list heading"
+msgid "Études Architect App"
+msgstr "Studium architektury – aplikace"
+
+#: patterns/text-alternating-images.php:64
+msgid "Tourist taking photo of a building"
+msgstr "Turista fotografující budovu"
+
+#: patterns/text-alternating-images.php:82
+msgid "Windows of a building in Nuremberg, Germany"
+msgstr "Okna budovy v Norimberku v Německu"
+
+#: patterns/text-alternating-images.php:91
+msgctxt "Sample heading"
+msgid "Études Newsletter"
+msgstr "Studium – Zpravodaj"
+
+#: patterns/text-alternating-images.php:97
+msgctxt "Sample list item"
+msgid "A world of thought-provoking articles."
+msgstr "Svět článků, které podněcují k zamyšlení."
+
+#: patterns/text-alternating-images.php:101
+msgctxt "Sample list item"
+msgid "Case studies that celebrate architecture."
+msgstr "Případové studie, které oslavují architekturu."
+
+#: patterns/text-alternating-images.php:105
+msgctxt "Sample list item"
+msgid "Exclusive access to design insights."
+msgstr "Exkluzivní přístup k informacím o designu."
+
+#: patterns/text-centered-statement-small.php:3
+msgctxt "Pattern title"
+msgid "Centered statement, small"
+msgstr "Vycentrovaný text, malý"
+
+#: patterns/text-centered-statement-small.php:8
+msgctxt "Pattern description"
+msgid "A centered itallic text statement with compact padding."
+msgstr "Vycentrovaný text kurzívou s malým vnitřním odsazením."
+
+#. Translators: About text placeholder
+#: patterns/text-centered-statement-small.php:22
+#, php-format
+msgid ""
+"I write about finance, management and economy, my book “%1$s” is out now."
+msgstr ""
+"Píšu o financích, managementu a ekonomice; právě vyšla moje kniha „%1$s“."
+
+#. Translators: About link placeholder
+#: patterns/text-centered-statement-small.php:24
+msgid "Money Studies"
+msgstr "Studium financí"
+
+#: patterns/text-centered-statement.php:3
+msgctxt "Pattern title"
+msgid "Centered statement"
+msgstr "Vycentrovaný text"
+
+#: patterns/text-centered-statement.php:8
+msgctxt "Pattern description"
+msgid "A centered text statement with a large paddings."
+msgstr "Vycentrovaný text s velkým vnitřním odsazením."
+
+#: patterns/text-centered-statement.php:21
+msgid ""
+"<em>Études</em> is not confined to the past—we are passionate about the "
+"cutting edge designs shaping our world today."
+msgstr ""
+"<em>Études</em> se neomezuje pouze na minulost – nadcházejí nás "
+"nejmodernější designy, které utvářejí náš dnešní svět."
+
+#: patterns/text-faq.php:3
+msgctxt "Pattern title"
+msgid "FAQ"
+msgstr "Často kladené otázky"
+
+#: patterns/text-faq.php:8
+msgctxt "Pattern description"
+msgid ""
+"A FAQ section with a large FAQ heading and list of toggle questions and "
+"answers."
+msgstr ""
+"Sekce častých dotazů s velkým nadpisem a rozbalovacím seznamem otázek a "
+"odpovědí."
+
+#: patterns/text-faq.php:12
+msgctxt "Name of the FAQ pattern"
+msgid "FAQs"
+msgstr "Často kladené otázky"
+
+#: patterns/text-faq.php:15
+msgctxt "Heading of the FAQs"
+msgid "FAQs"
+msgstr "Často kladené otázky"
+
+#: patterns/text-faq.php:24
+msgctxt "Question in the FAQ pattern"
+msgid "What is your process working in smaller projects?"
+msgstr "Jaký postup používáte při práci na menších projektech?"
+
+#: patterns/text-faq.php:27 patterns/text-faq.php:38 patterns/text-faq.php:49
+#: patterns/text-faq.php:60
+msgctxt "Answer in the FAQ pattern"
+msgid ""
+"Études offers comprehensive consulting, management, design, and research "
+"solutions. Our vision is to be at the forefront of architectural innovation,"
+" fostering a global community of architects and enthusiasts united by a "
+"passion for creating spaces. Every architectural endeavor is an opportunity "
+"to shape the future."
+msgstr ""
+"Společnost Études nabízí komplexní řešení v oblasti poradenství, řízení, "
+"navrhování a výzkumu. Naší vizí je stát v čele architektonických inovací a "
+"podporovat globální komunitu architektů a nadšenců, které spojuje vášeň pro "
+"tvorbu prostorů. Každý architektonický projekt je příležitostí k utváření "
+"budoucnosti."
+
+#: patterns/text-faq.php:35
+msgctxt "Question in the FAQ pattern"
+msgid "Who is behind Études?"
+msgstr "Kdo stojí za značkou Études?"
+
+#: patterns/text-faq.php:46
+msgctxt "Question in the FAQ pattern"
+msgid "I'd like to get to meet fellow architects, how can I do that?"
+msgstr "Rád bych se seznámil s dalšími architekty, jak to mohu udělat?"
+
+#: patterns/text-faq.php:57
+msgctxt "Question in the FAQ pattern"
+msgid "Can I apply to be a part of the team or work as a contractor?"
+msgstr "Mohu se ucházet o místo v týmu nebo pracovat jako externista?"
+
+#: patterns/text-feature-grid-3-col.php:3
+msgctxt "Pattern title"
+msgid "Feature grid, 3 columns"
+msgstr "Mřížka článků, 3 sloupce"
+
+#: patterns/text-feature-grid-3-col.php:7
+msgctxt "Pattern description"
+msgid "A feature grid of 2 rows and 3 columns with headings and text."
+msgstr "Tabulka o rozměrech 2 řádky a 3 sloupce s nadpisy a textem."
+
+#: patterns/text-feature-grid-3-col.php:16
+msgctxt "Heading of the features"
+msgid "A passion for creating spaces"
+msgstr "Vášeň pro vytváření prostorů"
+
+#: patterns/text-feature-grid-3-col.php:24
+msgctxt "Sub-heading of the features"
+msgid ""
+"Our comprehensive suite of professional services caters to a diverse "
+"clientele, ranging from homeowners to commercial developers."
+msgstr ""
+"Naše komplexní nabídka profesionálních služeb je určena širokému spektru "
+"klientů, od majitelů nemovitostí až po developery komerčních projektů."
+
+#: patterns/text-feature-grid-3-col.php:39
+msgctxt "Sample feature heading"
+msgid "Renovation and restoration"
+msgstr "Rekonstrukce a restaurování"
+
+#: patterns/text-feature-grid-3-col.php:43
+#: patterns/text-feature-grid-3-col.php:55
+#: patterns/text-feature-grid-3-col.php:67
+#: patterns/text-feature-grid-3-col.php:88
+#: patterns/text-feature-grid-3-col.php:100
+msgctxt "Sample feature content"
+msgid ""
+"Experience the fusion of imagination and expertise with Études Architectural"
+" Solutions."
+msgstr ""
+"Zažijte spojení fantazie a odbornosti s firmou Études Architectural "
+"Solutions."
+
+#: patterns/text-feature-grid-3-col.php:51
+msgctxt "Sample feature heading"
+msgid "Continuous Support"
+msgstr "Neustálá podpora"
+
+#: patterns/text-feature-grid-3-col.php:63
+msgctxt "Sample feature heading"
+msgid "App Access"
+msgstr "Přístup k aplikaci"
+
+#: patterns/text-feature-grid-3-col.php:84
+msgctxt "Sample feature heading"
+msgid "Consulting"
+msgstr "Poradenství"
+
+#: patterns/text-feature-grid-3-col.php:96
+msgctxt "Sample feature heading"
+msgid "Project Management"
+msgstr "Řízení projektů"
+
+#: patterns/text-feature-grid-3-col.php:108
+msgctxt "Sample heading"
+msgid "Architectural Solutions"
+msgstr "Architektonická řešení"
+
+#: patterns/text-feature-grid-3-col.php:112
+msgctxt "Sample content"
+msgid ""
+"Experience the fusion of imagination and expertise with Études Architectural"
+" Solutions."
+msgstr ""
+"Zažijte spojení fantazie a odbornosti s firmou Études Architectural "
+"Solutions."
+
+#: patterns/text-project-details.php:3
+msgctxt "Pattern title"
+msgid "Project details"
+msgstr "Podrobnosti o projektu"
+
+#: patterns/text-project-details.php:7
+msgctxt "Pattern description"
+msgid "A text only section for project details."
+msgstr "Čistě textová sekce s podrobnostmi projektu."
+
+#: patterns/text-project-details.php:18
+msgctxt "Title text for the feature area"
+msgid "The revitalized art gallery is set to redefine cultural landscape."
+msgstr ""
+"Zrenovovaná umělecká galerie by měla přinést nový rozměr do kulturní scény."
+
+#: patterns/text-project-details.php:27
+msgctxt "Descriptive title for the feature area"
+msgid ""
+"With meticulous attention to detail and a commitment to excellence, we "
+"create spaces that inspire, elevate, and enrich the lives of those who "
+"inhabit them."
+msgstr ""
+"S důrazem na detail a snahou o dokonalost vytváříme prostory, které "
+"inspirují, povznášejí a obohacují životy těch, kdo v nich žijí."
+
+#: patterns/text-project-details.php:35 patterns/text-project-details.php:43
+msgctxt "Descriptive text for the feature area"
+msgid ""
+"The revitalized Art Gallery is set to redefine the cultural landscape of "
+"Toronto, serving as a nexus of artistic expression, community engagement, "
+"and architectural marvel. The expansion and renovation project pay homage to"
+" the Art Gallery's rich history while embracing the future, ensuring that "
+"the gallery remains a beacon of inspiration."
+msgstr ""
+"Obnovená Art Gallery má v úmyslu přetvořit kulturní scénu Toronta a stát se "
+"centrem uměleckého vyjádření, zapojení komunity a architektonickým skvostem."
+" Projekt rozšíření a renovace vzdává hold bohaté historii Art Gallery a "
+"zároveň se otevírá budoucnosti, čímž zajišťuje, že galerie zůstane zdrojem "
+"inspirace."
+
+#: patterns/text-title-left-image-right.php:3
+msgctxt "Pattern title"
+msgid "Title text and button on left with image on right"
+msgstr "Název a tlačítko vlevo, obrázek vpravo"
+
+#: patterns/text-title-left-image-right.php:7
+msgctxt "Pattern description"
+msgid ""
+"A title, a paragraph and a CTA button on the left with an image on the "
+"right."
+msgstr "Nadpis, odstavec a tlačítko s výzvou k akci vlevo, s obrázkem vpravo."
+
+#: patterns/text-title-left-image-right.php:21
+msgctxt "Headline for the About pattern"
+msgid ""
+"Études offers comprehensive consulting, management, design, and research "
+"solutions. Every architectural endeavor is an opportunity to shape the "
+"future."
+msgstr ""
+"Společnost Études nabízí komplexní řešení v oblasti poradenství, řízení, "
+"navrhování a výzkumu. Každý architektonický projekt je příležitostí k "
+"utváření budoucnosti."
+
+#: patterns/text-title-left-image-right.php:28
+msgctxt "Description for the About pattern"
+msgid "Leaving an indelible mark on the landscape of tomorrow."
+msgstr "Zanecháváme nesmazatelnou stopu v krajině zítřka."
+
+#: patterns/text-title-left-image-right.php:35
+msgctxt "Call to Action button text"
+msgid "About us"
+msgstr "O nás"
+
+#: patterns/text-title-left-image-right.php:51
+msgid "A ramp along a curved wall in the Kiasma Museu, Helsinki, Finland"
+msgstr "Rampa podél zakřivené stěny v muzeu Kiasma v Helsinkách, Finsko"
+
+#: woocommerce/myaccount/form-login.php:91
+msgid "Create your workspace"
+msgstr "Vytvořte pracovní prostor"
+
+#: woocommerce/myaccount/form-login.php:100
+msgid "Set the email and password of your workspace to continue to checkout."
+msgstr "Nastavte e-mail a heslo pracovního prostoru a pokračujte k pokladně."
+
+#: woocommerce/myaccount/form-login.php:102
+msgid "Set the email of your workspace to continue to checkout."
+msgstr "Nastavte e-mail pracovního prostoru a pokračujte k pokladně."
+
+#. translators: %s: URL of the terms and privacy policy page
+#: woocommerce/myaccount/form-login.php:154
+#, php-format
+msgid ""
+"I have read and agree to the <a href=\"%s\" target=\"_blank\" rel=\"noopener"
+" noreferrer\">Terms of Use and Privacy Policy of LibreSign</a>, including "
+"the processing of data for service operation."
+msgstr ""
+"Přečetl/a jsem si a souhlasím s <a href=\"%s\" target=\"_blank\" "
+"rel=\"noopener noreferrer\">podmínkami používání a zásadami ochrany osobních"
+" údajů LibreSign</a>, včetně zpracování údajů pro provoz služby."
+
+#: woocommerce/myaccount/form-login.php:168
+msgid "Continue to checkout"
+msgstr "Pokračovat k pokladně"
+
+#: woocommerce/myaccount/form-login.php:177
+msgid "New to LibreSign?"
+msgstr "Jste v LibreSign noví?"
+
+#: woocommerce/myaccount/form-login.php:180
+msgid ""
+"Your workspace is created together with your subscription. Choose a plan to "
+"get started."
+msgstr ""
+"Váš pracovní prostor se vytvoří společně s předplatným. Začněte výběrem "
+"tarifu."
+
+#: woocommerce/myaccount/form-login.php:182
+msgid "Choose a plan"
+msgstr "Vyberte tarif"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page No Title"
+msgstr "Číslo stránky Název"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page with Sidebar"
+msgstr "Stránka s postranním panelem"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page with Wide Image"
+msgstr "Stránka s velkým obrázkem"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Single with Sidebar"
+msgstr "Jednostránkový s postranním panelem"
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and white"
+msgstr "Černobílé"
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and sandstone"
+msgstr "Černá a pískovec"
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and rust"
+msgstr "Černá a rezavá"
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and sage"
+msgstr "Černá a šalvějová"
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and pastel blue"
+msgstr "Černá a pastelově modrá"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft beige to white"
+msgstr "Vertikální, jemně béžová až bílá"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft sandstone to white"
+msgstr "Svislý měkký pískovec až bílý"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft rust to white"
+msgstr "Svislý přechod od jemně rezavé barvy k bílé"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft sage to white"
+msgstr "Vertikální, jemně šedozelená až bílá"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft mint to white"
+msgstr "Vertikální, jemně mátová až bílá"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical soft pewter to white"
+msgstr "Vertikální přechod od jemného cínu k bílé"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard beige to white"
+msgstr "Svislý, tvrdý, béžový až bílý"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard sandstone to white"
+msgstr "Svislý tvrdý pískovec až bílý"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard rust to white"
+msgstr "Svislá tvrdá rezavá skvrna, která zbělela"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard sage to white"
+msgstr "Svislá tvrdá šalvěj až bílá"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard mint to white"
+msgstr "Svislá, tvrdá, mátově zelená až bílá"
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Vertical hard pewter to white"
+msgstr "Vertikální, tvrdý cín až bílá"
+
+#: theme.json styles/ember.json styles/fossil.json styles/ice.json
+#: styles/maelstrom.json styles/mint.json styles/onyx.json styles/rust.json
+msgctxt "Color name"
+msgid "Base"
+msgstr "Základna"
+
+#: theme.json styles/ember.json styles/fossil.json styles/ice.json
+#: styles/maelstrom.json styles/mint.json styles/onyx.json
+msgctxt "Color name"
+msgid "Base / Two"
+msgstr "Základna / Dva"
+
+#: theme.json styles/ember.json styles/fossil.json styles/ice.json
+#: styles/maelstrom.json styles/mint.json styles/onyx.json styles/rust.json
+msgctxt "Color name"
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: theme.json styles/fossil.json styles/ice.json styles/mint.json
+#: styles/onyx.json
+msgctxt "Color name"
+msgid "Contrast / Two"
+msgstr "Kontrast / Dva"
+
+#: theme.json styles/fossil.json styles/ice.json styles/mint.json
+#: styles/onyx.json
+msgctxt "Color name"
+msgid "Contrast / Three"
+msgstr "Kontrast / Tři"
+
+#: theme.json styles/onyx.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr "Accent"
+
+#: theme.json styles/onyx.json
+msgctxt "Color name"
+msgid "Accent / Two"
+msgstr "Akcent / Dva"
+
+#: theme.json styles/onyx.json
+msgctxt "Color name"
+msgid "Accent / Three"
+msgstr "Akcent / Tři"
+
+#: theme.json styles/onyx.json
+msgctxt "Color name"
+msgid "Accent / Four"
+msgstr "Accent / Four"
+
+#: theme.json styles/onyx.json
+msgctxt "Color name"
+msgid "Accent / Five"
+msgstr "Akcent / Pět"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand 1"
+msgstr "Značka 1"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand 2"
+msgstr "Značka 2"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand 3"
+msgstr "Značka 3"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "1"
+msgstr "1"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2"
+msgstr "2"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3"
+msgstr "3"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "4"
+msgstr "4"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "5"
+msgstr "5"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "6"
+msgstr "6"
+
+#: theme.json styles/fossil.json styles/ice.json
+msgctxt "Font family name"
+msgid "Inter"
+msgstr "Inter"
+
+#: theme.json styles/ember.json styles/fossil.json styles/ice.json
+#: styles/maelstrom.json styles/mint.json
+msgctxt "Font family name"
+msgid "System Sans-serif"
+msgstr "Bezpatkové písmo System"
+
+#: theme.json styles/ember.json styles/fossil.json styles/ice.json
+#: styles/maelstrom.json styles/mint.json
+msgctxt "Font family name"
+msgid "System Serif"
+msgstr "Systémové serifové písmo"
+
+#: theme.json styles/fossil.json styles/ice.json styles/maelstrom.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Malý"
+
+#: theme.json styles/fossil.json styles/ice.json styles/maelstrom.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Střední"
+
+#: theme.json styles/fossil.json styles/ice.json styles/maelstrom.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Velké"
+
+#: theme.json styles/fossil.json styles/ice.json styles/maelstrom.json
+msgctxt "Font size name"
+msgid "Extra Large"
+msgstr "Extra velké"
+
+#: theme.json styles/fossil.json styles/ice.json styles/maelstrom.json
+msgctxt "Font size name"
+msgid "Extra Extra Large"
+msgstr "Extra extra velká"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Záhlaví"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Zápatí"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Sidebar"
+msgstr "Postranní panel"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Post Meta"
+msgstr "Meta příspěvku"
+
+#: styles/ember.json
+msgctxt "Style variation name"
+msgid "Ember"
+msgstr "Člověk"
+
+#: styles/ember.json
+msgctxt "Duotone name"
+msgid "Orange and white"
+msgstr "Oranžová a bílá"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical linen to beige"
+msgstr "Svislé pruhy v odstínech od lnu po béžovou"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical taupe to beige"
+msgstr "Vertikální přechod od šedohnědé k béžové"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical sable to beige"
+msgstr "Svislý pruh od černé po béžovou"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical ebony to beige"
+msgstr "Vertikální přechod od ebenové barvy k béžové"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical ebony to sable"
+msgstr "Od tmavě černé po černou"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard beige to linen"
+msgstr "Vertikální, od sytě béžové po lněnou barvu"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard taupe to beige"
+msgstr "Vertikální přechod od tmavě šedohnědé k béžové"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard sable to beige"
+msgstr "Svislý odstín od tmavě hnědé po béžovou"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard ebony to beige"
+msgstr "Svislý pruh od tmavě černé po béžovou"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard sable to taupe"
+msgstr "Vertikální, pískově hnědá až šedohnědá"
+
+#: styles/ember.json styles/fossil.json
+msgctxt "Gradient name"
+msgid "Vertical hard ebony to sable"
+msgstr "Vertikální, od tmavě černé až po černou"
+
+#: styles/ember.json styles/maelstrom.json
+msgctxt "Color name"
+msgid "Contrast / 2"
+msgstr "Kontrast / 2"
+
+#: styles/ember.json styles/mint.json
+msgctxt "Font family name"
+msgid "Instrument Sans"
+msgstr "Nástroj bez"
+
+#: styles/ember.json styles/ice.json styles/maelstrom.json styles/mint.json
+msgctxt "Font family name"
+msgid "Jost"
+msgstr "Jost"
+
+#: styles/fossil.json
+msgctxt "Style variation name"
+msgid "Fossil"
+msgstr "Fossil"
+
+#: styles/fossil.json styles/maelstrom.json
+msgctxt "Font family name"
+msgid "Cardo"
+msgstr "Cardo Cardo"
+
+#: styles/ice.json
+msgctxt "Style variation name"
+msgid "Ice"
+msgstr "Led"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical azure to ice"
+msgstr "Od sytě modré po ledově bílou"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical slate to ice"
+msgstr "Od svislé břidlice k ledu"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical ocean to ice"
+msgstr "Od oceánu k ledu"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical ink to ice"
+msgstr "Vertikální inkoust na led"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical ocean to slate"
+msgstr "Od hlubokého oceánu po břidlici"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical ink to ocean"
+msgstr "Od hrotu pera až k oceánu"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard ice to azure"
+msgstr "Svislý tvrdý led až azurová modř"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard slate to ice"
+msgstr "Svislá tvrdá břidlice až led"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard ocean to ice"
+msgstr "Svislý úsek od moře k ledu"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard ink to ice"
+msgstr "Vertikální tvrdý inkoust na led"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard ocean to slate"
+msgstr "Vertikální tvrdý oceán až břidlice"
+
+#: styles/ice.json
+msgctxt "Gradient name"
+msgid "Vertical hard ink to ocean"
+msgstr "Svislý proud inkoustu do oceánu"
+
+#: styles/maelstrom.json
+msgctxt "Style variation name"
+msgid "Maelstrom"
+msgstr "Vír"
+
+#: styles/maelstrom.json
+msgctxt "Color name"
+msgid "Contrast / 3"
+msgstr "Kontrast / 3"
+
+#: styles/mint.json
+msgctxt "Style variation name"
+msgid "Mint"
+msgstr "Jako"
+
+#: styles/onyx.json
+msgctxt "Style variation name"
+msgid "Onyx"
+msgstr "Onyx"
+
+#: styles/onyx.json
+msgctxt "Duotone name"
+msgid "Dark gray and white"
+msgstr "Tmavě šedá a bílá"
+
+#: styles/onyx.json
+msgctxt "Duotone name"
+msgid "Dark gray and walnut"
+msgstr "Tmavě šedá a ořechová"
+
+#: styles/onyx.json
+msgctxt "Duotone name"
+msgid "Dark gray and cinnamon"
+msgstr "Tmavě šedá a skořicová"
+
+#: styles/onyx.json
+msgctxt "Duotone name"
+msgid "Dark gray and olive"
+msgstr "Tmavě šedá a olivová"
+
+#: styles/onyx.json
+msgctxt "Duotone name"
+msgid "Dark gray and steel"
+msgstr "Tmavě šedá a ocelová"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft driftwood to dark gray"
+msgstr ""
+"Svislé kousky měkkého naplaveného dřeva v odstínech od světle šedé po tmavě "
+"šedou"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft walnut to dark gray"
+msgstr "Vertikální, od světle hnědé až po tmavě šedou"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft cinnamon to dark gray"
+msgstr "Od jemně skořicové až po tmavě šedou"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft olive to dark gray"
+msgstr "Vertikální, odstín od světle olivové až po tmavě šedou"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft steel to dark gray"
+msgstr "Od světle šedé po tmavě šedou"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical soft pewter to dark gray"
+msgstr "Vertikální, jemný odstín od cínově šedé po tmavě šedou"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard beige to dark gray"
+msgstr "Svisle, od sytě béžové po tmavě šedou"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard walnut to dark gray"
+msgstr "Svislý, tvrdý ořech až tmavě šedý"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard cinnamon to dark gray"
+msgstr "Svislá, tvrdá, skořicově hnědá až tmavě šedá"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard olive to dark gray"
+msgstr "Svisle, od tmavě olivové až po tmavě šedou"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard steel to dark gray"
+msgstr "Svislá tvrdá ocel až tmavě šedá"
+
+#: styles/onyx.json
+msgctxt "Gradient name"
+msgid "Vertical hard pewter to dark gray"
+msgstr "Vertikální, tvrdý cín až tmavě šedý"
+
+#: styles/rust.json
+msgctxt "Style variation name"
+msgid "Rust"
+msgstr ""
+"Klid klid klid klid klid klid klid klid klid klid klid klid klid klid klid "
+"klid klid klid klid klid klid klid klid klid klid klid kl"
+
+#: styles/rust.json
+msgctxt "Duotone name"
+msgid "Dark rust to beige"
+msgstr "Od tmavě rezavé po béžovou"
+
+#: styles/rust.json
+msgctxt "Gradient name"
+msgid "Vertical transparent rust to beige"
+msgstr "Vertikální pruhy v odstínech od rezavé po béžovou"
+
+#: styles/rust.json
+msgctxt "Gradient name"
+msgid "Vertical hard transparent rust to beige"
+msgstr "Svislá tvrdá vrstva, průhledná, barva od rezavé po béžovou"
+
+#: styles/rust.json
+msgctxt "Gradient name"
+msgid "Vertical rust to beige"
+msgstr "Vertikální přechod od rezavé k béžové"
+
+#: styles/rust.json
+msgctxt "Gradient name"
+msgid "Vertical hard rust to beige"
+msgstr "Svislá tvrdá skvrna od rezavé až po béžovou"
+
+#: styles/rust.json
+msgctxt "Color name"
+msgid "Base / 2"
+msgstr "Základní úroveň / 2"
+
+#: inc/product.php:51
+msgid "Basic"
+msgstr "Základní"
+
+#: inc/product.php:52
+msgid "Professional"
+msgstr "Profesionální"
+
+#: inc/product.php:53
+msgid "Enterprise"
+msgstr "Podnikový"
+
+#: inc/product.php:54
+msgid "Discount"
+msgstr "Sleva"

@@ -355,6 +355,8 @@ final class FooterFragmentTest extends WP_UnitTestCase {
 			$links = libresign_theme_site_fragment_languages();
 			$this->assertSame( home_url( '/?product=shared-basic' ), $links['en']['url'] );
 			$this->assertSame( home_url( '/pt/?product=shared-basic' ), $links['pt']['url'] );
+			$this->assertSame( home_url( '/pt/' ), libresign_theme_language_root( 'pt' ) );
+
 			$this->store( array( array( 'header', 'default', '<header><a class="ud-submenu-link" lang="en" href="/old">en</a><a class="ud-submenu-link" lang="pt" href="/old">pt</a></header>' ) ) );
 			$this->assertStringContainsString( 'href="' . home_url( '/pt/?product=shared-basic' ) . '"', $this->render( 'header', '<header>theme</header>' ) );
 			$fixture::$translated = true;

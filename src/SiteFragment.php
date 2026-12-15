@@ -53,10 +53,8 @@ final class SiteFragment {
 	 * A shared WooCommerce product has no Polylang translation post.
 	 * Use the language root and the product query var, not a translated slug.
 	 */
-	public static function shared_product_url( string $home, string $product, string $language, string $default, bool $hide_default, bool $rewrite ): string {
-		$prefix = $hide_default && $language === $default ? '' : ( $rewrite ? '' : 'language/' ) . rawurlencode( $language ) . '/';
-
-		return rtrim( $home, '/' ) . '/' . $prefix . '?product=' . rawurlencode( $product );
+	public static function shared_product_url( string $root, string $product ): string {
+		return $root . ( str_contains( $root, '?' ) ? '&' : '?' ) . 'product=' . rawurlencode( $product );
 	}
 
 	/**

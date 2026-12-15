@@ -174,9 +174,10 @@ final class SiteFragmentTest extends TestCase {
 		yield 'empty'                             => array( '', '' );
 	}
 	public function test_shared_product_links_use_language_roots_without_translating_the_product_slug() {
-		$this->assertSame( 'https://account.example.test/pt/?product=basic', SiteFragment::shared_product_url( 'https://account.example.test', 'basic', 'pt', 'en', true, true ) );
-		$this->assertSame( 'https://account.example.test/?product=basic', SiteFragment::shared_product_url( 'https://account.example.test/', 'basic', 'en', 'en', true, true ) );
-		$this->assertSame( 'https://account.example.test/wordpress/language/fr/?product=basic', SiteFragment::shared_product_url( 'https://account.example.test/wordpress', 'basic', 'fr', 'en', true, false ) );
+		$this->assertSame( 'https://account.example.test/pt/?product=basic', SiteFragment::shared_product_url( 'https://account.example.test/pt/', 'basic' ) );
+		$this->assertSame( 'https://account.example.test/?product=basic', SiteFragment::shared_product_url( 'https://account.example.test/', 'basic' ) );
+		$this->assertSame( 'https://account.example.test/wordpress/index.php/fr/?product=basic', SiteFragment::shared_product_url( 'https://account.example.test/wordpress/index.php/fr/', 'basic' ) );
+		$this->assertSame( 'https://account.example.test/?lang=fr&product=basic', SiteFragment::shared_product_url( 'https://account.example.test/?lang=fr', 'basic' ) );
 	}
 
 }

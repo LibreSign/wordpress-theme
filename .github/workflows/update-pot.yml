@@ -27,7 +27,7 @@ jobs:
         run: |
           wp i18n make-pot . languages/libresign.pot \
             --domain=libresign \
-            --exclude=vendor,node_modules \
+            --exclude=vendor,vendor-bin,node_modules,tests \
             --allow-root
 
       - name: Commit updated .pot if changed
