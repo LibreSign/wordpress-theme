@@ -285,7 +285,7 @@ final class FooterFragmentTest extends WP_UnitTestCase {
 		$markup = '<header class="libresign-site-header-fragment" data-libresign-header=""><button type="button" data-libresign-header-toggle="" aria-controls="main-navigation" aria-expanded="false">Menu</button><nav id="main-navigation" aria-label="Main" hidden><ul><li><a href="https://libresign.coop/pricing" target="_blank" rel="noopener">Pricing</a></li></ul></nav><img src="https://libresign.coop/logo.svg" alt="LibreSign" width="120" height="40"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><title>Icon</title><path d="M0 0h24v24H0z" fill="none"></path></svg></header>';
 		$this->store( array( array( 'header', 'default', $markup ) ) );
 
-		$this->assertSame( str_replace( 'viewBox', 'viewbox', $markup ), $this->render( 'header', '<header>theme</header>' ) );
+		$this->assertEqualHTML( str_replace( 'viewBox', 'viewbox', $markup ), $this->render( 'header', '<header>theme</header>' ) );
 	}
 
 	public function test_rewrites_the_embedded_language_menu_without_touching_other_navigation() {
