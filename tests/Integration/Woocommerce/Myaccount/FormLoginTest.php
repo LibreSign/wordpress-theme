@@ -60,7 +60,7 @@ final class FormLoginTest extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'Create your workspace', $form );
 		$this->assertStringContainsString( 'name="libresign_workspace_terms"', $form );
-		$this->assertStringContainsString( '<a href="https://libresign.coop/privacy-policy" target="_blank" rel="noopener noreferrer">', $form );
+		$this->assertStringContainsString( '<a href="https://libresign.coop/privacy-policy" rel="noopener noreferrer" target="_blank">', $form );
 		$this->assertStringContainsString( '>Continue to checkout</button>', $form );
 		$this->assertStringNotContainsString( 'New to LibreSign?', $form );
 	}
