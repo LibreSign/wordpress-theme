@@ -43,8 +43,11 @@ add_action( 'woocommerce_after_checkout_validation', 'libresign_theme_validate_c
 
 /**
  * Link the checkout terms text to the policy.
+ *
+ * WooCommerce 11.4 moved the terms to the Actions block of new checkouts,
+ * existing checkouts keep the Terms block.
  */
-function libresign_theme_link_checkout_terms_to_policy( $block_content ) {
+function libresign_theme_link_checkout_terms_to_policy( $block_content, $block ) {
 	$text = sprintf(
 		/* translators: %s: policy page link */
 		__( 'Read the %s.', 'libresign' ),
@@ -61,13 +64,14 @@ function libresign_theme_link_checkout_terms_to_policy( $block_content ) {
 		$processor->next_tag(
 			array(
 				'tag_name'   => 'div',
-				'class_name' => 'wp-block-woocommerce-checkout-terms-block',
+				'class_name' => 'wp-block-' . str_replace( '/', '-', $block['blockName'] ),
 			)
 		)
 	) {
-		$processor->set_attribute( 'data-text', $text );
+		$processor->set_attribute( 'woocommerce/checkout-actions-block' === $block['blockName'] ? 'data-terms-text' : 'data-text', $text );
 	}
 
 	return $processor->get_updated_html();
 }
-add_filter( 'render_block_woocommerce/checkout-terms-block', 'libresign_theme_link_checkout_terms_to_policy' );
+add_filter( 'render_block_woocommerce/checkout-terms-block', 'libresign_theme_link_checkout_terms_to_policy', 10, 2 );
+add_filter( 'render_block_woocommerce/checkout-actions-block', 'libresign_theme_link_checkout_terms_to_policy', 10, 2 );

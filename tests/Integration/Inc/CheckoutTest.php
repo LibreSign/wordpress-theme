@@ -42,8 +42,8 @@ final class CheckoutTest extends WP_UnitTestCase {
 	/**
 	 * @dataProvider provide_terms_blocks
 	 */
-	public function test_links_the_checkout_terms_to_the_policy( $block_content, $expected ) {
-		$this->assertSame( $expected, apply_filters( 'render_block_woocommerce/checkout-terms-block', $block_content ) );
+	public function test_links_the_checkout_terms_to_the_policy( $block_content, $expected, $block_name = 'woocommerce/checkout-terms-block' ) {
+		$this->assertSame( $expected, apply_filters( 'render_block_' . $block_name, $block_content, array( 'blockName' => $block_name ) ) );
 	}
 
 	public static function provide_terms_blocks() {
@@ -61,9 +61,14 @@ final class CheckoutTest extends WP_UnitTestCase {
 			'<div data-text="By proceeding with your purchase you agree to our Terms and Conditions." class="wp-block-woocommerce-checkout-terms-block"></div>',
 			'<div ' . $policy_text . ' class="wp-block-woocommerce-checkout-terms-block"></div>',
 		);
+		yield 'terms in the Actions block' => array(
+			'<div class="wp-block-woocommerce-checkout-actions-block"></div>',
+			'<div ' . str_replace( 'data-text', 'data-terms-text', $policy_text ) . ' class="wp-block-woocommerce-checkout-actions-block"></div>',
+			'woocommerce/checkout-actions-block',
+		);
 	}
 
 	public function test_leaves_other_markup_alone() {
-		$this->assertSame( '<div class="wp-block-group"></div>', libresign_theme_link_checkout_terms_to_policy( '<div class="wp-block-group"></div>' ) );
+		$this->assertSame( '<div class="wp-block-group"></div>', libresign_theme_link_checkout_terms_to_policy( '<div class="wp-block-group"></div>', array( 'blockName' => 'woocommerce/checkout-terms-block' ) ) );
 	}
 }
