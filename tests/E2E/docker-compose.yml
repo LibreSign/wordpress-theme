@@ -2,7 +2,7 @@ name: libresign-theme-e2e
 
 services:
   mariadb:
-    image: mariadb:11
+    image: mariadb:13
     environment:
       MARIADB_ROOT_PASSWORD: root
       MARIADB_DATABASE: wordpress
